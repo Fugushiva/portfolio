@@ -52,6 +52,18 @@ export interface Strings {
   noSuchFile: (f: string) => string
   noSuchDir: (d: string) => string
   stackIntro: string
+  timelineIntro: string
+  statsIntro: string
+  servicesIntro: string
+  servicesOutro: string
+  randomIntro: string
+  searchUsage: string
+  searchNone: (q: string) => string
+  searchFound: (n: number, q: string) => string
+  manUsage: string
+  manNone: (cmd: string) => string
+  manLabels: { usage: string; aliases: string; examples: string }
+  relatedProjects: string
   tutorial: {
     steps: { command: string; text: string }[]
     progress: (i: number, n: number) => string
@@ -120,6 +132,13 @@ const fr: Strings = {
     email: "copier l'adresse e-mail",
     pdf: 'télécharger le CV en PDF',
     hire: 'ouvrir le formulaire de contact',
+    timeline: 'parcours sur une ligne du temps',
+    stats: 'les chiffres clés, avec leur preuve',
+    services: 'ce que je peux faire pour vous',
+    search: 'chercher un mot partout : search agents',
+    tree: 'arborescence des fichiers du CV',
+    random: 'un projet au hasard',
+    man: "manuel d'une commande : man project",
     ask: "poser une question à mon agent (bientôt)",
     match: "comparer une offre d'emploi à mon profil (bientôt)",
   },
@@ -160,7 +179,7 @@ const fr: Strings = {
   },
   openProjectHint: 'Astuce : « projects » pour revenir à la liste.',
   experienceHint: 'Tapez « experience <id> » pour le détail :',
-  skillsHint: 'Filtrer : skills --ai, --dev, --automation, --infra, --field',
+  skillsHint: 'Filtrer : skills --ai, --patterns, --dev, --automation, --infra, --field',
   contactIntro: 'Le plus simple : un e-mail, ou le formulaire du site.',
   emailCopied: 'Adresse e-mail copiée dans le presse-papiers.',
   pdfSoon: "Le CV en PDF arrive bientôt. En attendant, « contact » ou « hire ».",
@@ -175,6 +194,18 @@ const fr: Strings = {
   noSuchFile: (f) => `cat : ${f} : fichier introuvable. Tapez « ls ».`,
   noSuchDir: (d) => `cd : ${d} : dossier introuvable.`,
   stackIntro: 'Technologies, avec les projets où elles servent :',
+  timelineIntro: 'Parcours, du plus récent au plus ancien (cliquez pour le détail) :',
+  statsIntro: 'Chiffres clés — cliquez pour voir la preuve :',
+  servicesIntro: 'Ce que je peux faire pour vous, en emploi à Bruxelles ou en mission freelance :',
+  servicesOutro: 'Un projet en tête ? Tapez « contact » ou « hire ».',
+  randomIntro: 'Projet tiré au hasard :',
+  searchUsage: 'Usage : search <mot>. Exemples : search agents, search n8n, search visa',
+  searchNone: (q) => `Rien trouvé pour « ${q} ». Essayez « skills » ou « projects ».`,
+  searchFound: (n, q) => `${n} résultat(s) pour « ${q} » :`,
+  manUsage: 'Usage : man <commande>. Exemple : man project',
+  manNone: (cmd) => `Pas de manuel pour « ${cmd} ». Tapez « help ».`,
+  manLabels: { usage: 'Usage', aliases: 'Alias', examples: 'Exemples' },
+  relatedProjects: 'Projets liés',
   tutorial: {
     steps: [
       { command: 'whoami', text: 'Commencez par faire connaissance.' },
@@ -260,6 +291,13 @@ const en: Strings = {
     email: 'copy the email address',
     pdf: 'download the CV as PDF',
     hire: 'open the contact form',
+    timeline: 'career on a timeline',
+    stats: 'key figures, with their proof',
+    services: 'what I can do for you',
+    search: 'search a word everywhere: search agents',
+    tree: 'file tree of the CV',
+    random: 'a random project',
+    man: 'manual of a command: man project',
     ask: 'ask my agent a question (soon)',
     match: 'compare a job offer with my profile (soon)',
   },
@@ -300,7 +338,7 @@ const en: Strings = {
   },
   openProjectHint: 'Tip: "projects" to go back to the list.',
   experienceHint: 'Type "experience <id>" for details:',
-  skillsHint: 'Filter: skills --ai, --dev, --automation, --infra, --field',
+  skillsHint: 'Filter: skills --ai, --patterns, --dev, --automation, --infra, --field',
   contactIntro: 'Easiest: an email, or the form on the site.',
   emailCopied: 'Email address copied to the clipboard.',
   pdfSoon: 'The PDF CV is coming soon. Meanwhile: "contact" or "hire".',
@@ -315,6 +353,18 @@ const en: Strings = {
   noSuchFile: (f) => `cat: ${f}: no such file. Type "ls".`,
   noSuchDir: (d) => `cd: ${d}: no such folder.`,
   stackIntro: 'Technologies, with the projects where they are used:',
+  timelineIntro: 'Career, most recent first (click for details):',
+  statsIntro: 'Key figures — click to see the proof:',
+  servicesIntro: 'What I can do for you, as an employee in Brussels or on a freelance mission:',
+  servicesOutro: 'Something in mind? Type "contact" or "hire".',
+  randomIntro: 'Random project:',
+  searchUsage: 'Usage: search <word>. Examples: search agents, search n8n, search visa',
+  searchNone: (q) => `Nothing found for "${q}". Try "skills" or "projects".`,
+  searchFound: (n, q) => `${n} result(s) for "${q}":`,
+  manUsage: 'Usage: man <command>. Example: man project',
+  manNone: (cmd) => `No manual for "${cmd}". Type "help".`,
+  manLabels: { usage: 'Usage', aliases: 'Aliases', examples: 'Examples' },
+  relatedProjects: 'Related projects',
   tutorial: {
     steps: [
       { command: 'whoami', text: 'Start by getting to know me.' },

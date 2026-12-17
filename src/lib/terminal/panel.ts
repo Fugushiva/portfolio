@@ -37,6 +37,8 @@ export function panelSections(ctx: Context): PanelSection[] {
       items: [
         { command: 'whoami', label: 'whoami', hint: d.whoami },
         { command: 'about', label: 'about', hint: d.about },
+        { command: 'stats', label: 'stats', hint: d.stats },
+        { command: 'services', label: 'services', hint: d.services },
         { command: 'tuto', label: 'tuto', hint: d.tuto },
         { command: 'help', label: 'help', hint: d.help },
       ],
@@ -45,6 +47,7 @@ export function panelSections(ctx: Context): PanelSection[] {
       id: 'career',
       title: s.panel.sections.career,
       items: [
+        { command: 'timeline', label: 'timeline', hint: d.timeline },
         { command: 'experience', label: 'experience', hint: d.experience },
         ...ctx.profile.experience.map((e) => ({
           command: `experience ${e.id}`,
@@ -61,13 +64,16 @@ export function panelSections(ctx: Context): PanelSection[] {
       title: s.panel.sections.projects,
       items: [
         { command: 'projects', label: 'projects', hint: d.projects },
+        { command: 'search agents', label: 'search <mot>', hint: d.search },
         { command: 'projects --tag agents', label: 'projects --tag agents', hint: s.panel.agentsTagHint },
+        { command: 'random', label: 'random', hint: d.random },
         ...ctx.projects.map((p) => ({
           command: `project ${p.slug}`,
           label: `${p.icon} ${shortTitle(getProjectCopy(p, ctx.locale).title)}`,
           hint: `project ${p.slug}`,
         })),
         { command: 'stack', label: 'stack', hint: d.stack },
+        { command: 'tree', label: 'tree', hint: d.tree },
       ],
     },
     {
@@ -92,6 +98,7 @@ export function panelSections(ctx: Context): PanelSection[] {
       title: s.panel.sections.nav,
       items: [
         { command: 'clear', label: 'clear', hint: d.clear },
+        { command: 'man project', label: 'man <commande>', hint: d.man },
         { command: 'history', label: 'history', hint: d.history },
         { command: `lang ${other}`, label: `lang ${other}`, hint: d.lang },
         { command: 'exit', label: 'exit', hint: d.exit },

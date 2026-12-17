@@ -52,5 +52,7 @@ export interface Command {
   /** Hidden commands are not listed by `help` (easter eggs). */
   hidden?: boolean
   usage?: string
+  /** Example lines shown by `man` (clickable). */
+  examples?: string[]
   run: (input: ParsedInput, ctx: Context) => CommandResult
 }

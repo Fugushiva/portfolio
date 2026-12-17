@@ -1,8 +1,10 @@
 // Profile (CV) — single source for the /cv terminal, and later the PDF CV
-// and the portfolio agent. Canonical text lives in the vault (moi/cv.md);
-// numbers here follow the corrections of 2026-12-17 (roadmap v2, D5):
-// 44 MCP tools measured in code, ~70 DTV / ~€95k, CRM in use since Oct 2026,
-// human approval applies to AI-proposed fields (other writes are logged).
+// and the portfolio agent. Canonical text lives in the vault (moi/cv.md and
+// moi/experiences/*.md); numbers follow the corrections of 2026-12-17
+// (roadmap v2, D5): 44 MCP tools measured in code, ~70 DTV / ~€95k, CRM in use
+// since Oct 2026, human approval applies to AI-proposed fields (other writes
+// are logged). Dates that the vault does not document are never invented:
+// those entries use a free `period` label instead.
 
 import type { Locale } from '@/content/projects/types'
 
@@ -17,8 +19,12 @@ export interface Experience {
   end: string | null // null = ongoing (or undocumented, see period)
   /** Free label used instead of dates when they are not documented. */
   period?: L<string>
+  /** One-line context shown under the title. */
+  context?: L<string>
   highlights: L<string[]>
   stack: string[]
+  /** Related project slugs (commands `project <slug>`). */
+  projects?: string[]
 }
 
 export interface Education {
@@ -27,10 +33,11 @@ export interface Education {
   start: string
   end: string
   grade: L<string>
+  note?: L<string>
 }
 
 export interface SkillGroup {
-  id: 'ai' | 'dev' | 'automation' | 'infra' | 'field'
+  id: 'ai' | 'patterns' | 'dev' | 'automation' | 'infra' | 'field'
   label: L<string>
   items: string[]
 }
@@ -47,6 +54,10 @@ export interface Profile {
   education: Education[]
   skills: SkillGroup[]
   languages: { name: L<string>; level: L<string> }[]
+  /** Key figures for the `stats` command; `command` opens the proof. */
+  keyNumbers: { value: string; label: L<string>; command: string }[]
+  /** What I can do for a company (job) or a client (freelance): `services`. */
+  services: { title: L<string>; text: L<string>; command: string }[]
 }
 
 export const PROFILE: Profile = {
@@ -65,7 +76,7 @@ export const PROFILE: Profile = {
   },
   summary: {
     fr: "Je construis des applications d'IA générative et je m'assure que les gens s'en servent vraiment. En 2026, intégré à l'équipe de vente d'une agence de visas à Bangkok, j'ai construit leur CRM avec des agents Claude et je l'ai utilisé tous les jours ; avant cela, j'ai fait passer la conversion d'un funnel B2B de 1 % à 7 % avec du RAG, des sorties structurées et du routage de modèles. À l'aise dans le code comme face à des utilisateurs non techniques : environ 8 ans de relation client en Belgique et une année à former des adultes.",
-    en: 'I build GenAI applications and make sure people actually use them. In 2026 I sat inside a visa agency\'s sales team in Bangkok, built their CRM with Claude agents and used it every day; before that I lifted a B2B sales funnel\'s conversion from 1% to 7% with RAG, structured outputs and model routing. Comfortable both in the code and in front of non-technical users: ~8 years of customer-facing work in Belgium and a year teaching adults.',
+    en: "I build GenAI applications and make sure people actually use them. In 2026 I sat inside a visa agency's sales team in Bangkok, built their CRM with Claude agents and used it every day; before that I lifted a B2B sales funnel's conversion from 1% to 7% with RAG, structured outputs and model routing. Comfortable both in the code and in front of non-technical users: ~8 years of customer-facing work in Belgium and a year teaching adults.",
   },
   experience: [
     {
@@ -78,23 +89,32 @@ export const PROFILE: Profile = {
       place: { fr: 'Bangkok, Thaïlande', en: 'Bangkok, Thailand' },
       start: '2026-06',
       end: '2026-12',
+      context: {
+        fr: "Conseil et vente de visas pour la Thaïlande (DTV, retraite, études, METV) auprès d'une clientèle francophone et anglophone, du premier contact au paiement.",
+        en: 'Advising and selling Thai visas (DTV, retirement, education, METV) to French- and English-speaking clients, from first contact to payment.',
+      },
       highlights: {
         fr: [
           'Environ 70 visas DTV vendus, pour environ 95 000 € de ventes (juin–décembre 2026), environ 40 contacts clients par jour.',
-          "CRM de vente construit seul en 10 semaines (Next.js, TypeScript, SQLite ; 251 commits), utilisé chaque jour depuis octobre 2026 : qualification instantanée, comparateur de coût sur 5 ans, script d'appel, recherche d'objections, environ 40 modèles de messages FR/EN.",
-          "7 agents Claude branchés par un serveur MCP (44 outils mesurés dans le code) : suivi, rédaction, brief avant appel, secrétaire, tri Gmail, synchro Google Sheets, bibliothécaire.",
-          "Garde-fous : chaque champ proposé par l'IA cite mot pour mot les paroles du client et attend une validation humaine ; les autres écritures sont journalisées ; aucune donnée client dans le code.",
-          'Outils Python : transcription locale des appels (faster-whisper, deux pistes audio) et pont WhatsApp Desktop qui prépare les réponses sans jamais envoyer seul.',
+          "CRM de vente construit seul en 10 semaines (Next.js, TypeScript, SQLite ; 251 commits), utilisé chaque jour depuis octobre 2026 : qualification instantanée du bon visa, comparateur de coût sur 5 ans face au DTV, script d'appel, recherche d'objections, environ 40 modèles de messages FR/EN, suivi des ventes face à l'objectif.",
+          "7 agents Claude branchés par un serveur MCP (44 outils mesurés dans le code) : suivi, rédaction, brief avant appel, secrétaire, tri Gmail, synchro Google Sheets avec l'équipe de traitement, bibliothécaire de la base de connaissances.",
+          "Garde-fous : chaque champ proposé par l'IA cite mot pour mot les paroles du client et attend une validation humaine ; les autres écritures sont journalisées ; aucune donnée client dans le code ni dans la base de connaissances.",
+          "Transcription d'appels 100 % locale (faster-whisper, deux pistes audio) qui affiche la bonne réponse à l'objection pendant que le client parle ; pont WhatsApp Desktop qui prépare les réponses sans jamais envoyer seul.",
+          "Playbook de vente écrit : tunnel en 7 étapes, cadence de relance (J+7, J+21, puis pause de 2–3 mois), banque de 54 réponses aux objections.",
+          "Version d'équipe en ligne (Postgres / Supabase sur Vercel) construite, pas encore déployée.",
         ],
         en: [
           '~70 DTV visas sold, ~€95k in sales (Jun–Dec 2026), ~40 client contacts a day.',
-          'Sales CRM built solo in 10 weeks (Next.js, TypeScript, SQLite; 251 commits), in daily use since Oct 2026: instant qualification, 5-year cost comparison, call script, objection finder, ~40 FR/EN message templates.',
-          '7 Claude agents wired in through an MCP server (44 tools, counted in the code): follow-up, drafting, pre-call brief, secretary, Gmail triage, Google Sheets sync, knowledge-base librarian.',
-          "Guardrails: every AI-proposed field quotes the client's exact words and waits for human approval; other writes are logged; no client data in the code.",
-          'Python tools: local call transcription (faster-whisper, two audio channels) and a WhatsApp Desktop bridge that drafts replies and never sends on its own.',
+          'Sales CRM built solo in 10 weeks (Next.js, TypeScript, SQLite; 251 commits), in daily use since Oct 2026: instant visa qualification, 5-year cost comparison against the DTV, call script, objection finder, ~40 FR/EN message templates, sales tracking against target.',
+          '7 Claude agents wired in through an MCP server (44 tools, counted in the code): follow-up, drafting, pre-call brief, secretary, Gmail triage, Google Sheets sync with the processing team, knowledge-base librarian.',
+          "Guardrails: every AI-proposed field quotes the client's exact words and waits for human approval; other writes are logged; no client data in the code or the knowledge base.",
+          '100% local call transcription (faster-whisper, two audio channels) showing the right objection answer while the client speaks; WhatsApp Desktop bridge that drafts replies and never sends on its own.',
+          'Wrote the sales playbook: 7-step funnel, follow-up cadence (D+7, D+21, then a 2–3 month hold), 54-objection answer bank.',
+          'Online team version (Postgres / Supabase on Vercel) built, not yet rolled out.',
         ],
       },
-      stack: ['Next.js', 'TypeScript', 'SQLite', 'MCP SDK', 'Claude (Haiku / Sonnet / Opus)', 'Python', 'faster-whisper'],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'SQLite FTS5', 'Zod', 'MCP SDK', 'Claude (Haiku / Sonnet / Opus)', 'Python', 'faster-whisper', 'Windows UI Automation'],
+      projects: ['visa-crm'],
     },
     {
       id: 'salesmind',
@@ -103,21 +123,32 @@ export const PROFILE: Profile = {
       place: { fr: 'Remote', en: 'Remote' },
       start: '2026-05',
       end: '2026-05',
+      context: {
+        fr: "Refonte LLM d'un funnel de vente B2B automatisé (qualification, prospection, relance) : architecture des prompts, orchestration et évaluation.",
+        en: 'LLM redesign of an automated B2B sales funnel (qualification, outreach, follow-up): prompt architecture, orchestration and evaluation.',
+      },
       highlights: {
         fr: [
-          "Refonte LLM d'un funnel de vente B2B automatisé : conversion en leads qualifiés de 1 % à 7 %, sur environ 2 000 prospects entrants par mois.",
-          'Sorties structurées (JSON schema + Zod) : taux de réponses illisibles de ~15 % à moins de 1 %.',
-          'RAG sur une base de ~5 000 fiches (pgvector) : taux de réponse aux messages ×2,4.',
-          'Routage de modèles : coût LLM par lead qualifié réduit d’environ 45 %.',
+          "Conversion en leads qualifiés de 1 % à 7 %, sur environ 2 000 prospects entrants par mois.",
+          'Pipeline n8n en 9 étapes avec 4 branches parallèles (langue, accroches personnalisées, base de connaissances, points de contact), un modèle principal et un secours dédié par appel.',
+          'Sorties structurées (JSON schema + Zod), exemples few-shot : taux de réponses illisibles de ~15 % à moins de 1 %.',
+          'RAG sur une base de ~5 000 fiches (pgvector + embeddings) : taux de réponse aux messages ×2,4.',
+          'Routage de modèles et budget de tokens : coût LLM par lead qualifié réduit d’environ 45 % ; environ 400 leads traités par semaine.',
+          "Contrat de génération en 13 règles et nettoyeur déterministe après génération (liens protégés, longueur, ton) avant envoi sur LinkedIn.",
+          'Volet contenu : stratégie sur 12 mois et moteur de production (1 thème par semaine → 30 pièces sur 6 canaux, design system Figma clair et sombre).',
         ],
         en: [
-          'LLM redesign of an automated B2B sales funnel: qualified-lead conversion from 1% to 7% on ~2,000 inbound prospects a month.',
-          'Structured outputs (JSON schema + Zod): parse failures from ~15% to <1%.',
-          'RAG over a ~5k-entry knowledge base (pgvector): outreach reply rate ×2.4.',
-          'Model routing: LLM cost per qualified lead cut by ~45%.',
+          'Qualified-lead conversion from 1% to 7% on ~2,000 inbound prospects a month.',
+          '9-stage n8n pipeline with 4 parallel branches (language, personalised hooks, knowledge base, touchpoints), one primary model and a dedicated fallback per call.',
+          'Structured outputs (JSON schema + Zod), few-shot examples: parse failures from ~15% to <1%.',
+          'RAG over a ~5k-entry knowledge base (pgvector + embeddings): outreach reply rate ×2.4.',
+          'Model routing and token budgets: LLM cost per qualified lead cut by ~45%; ~400 leads processed a week.',
+          'A 13-rule generation contract and a deterministic post-generation sanitizer (protected links, length, tone) before LinkedIn delivery.',
+          'Content side: 12-month strategy and production engine (1 theme a week → 30 pieces across 6 channels, light and dark Figma design system).',
         ],
       },
-      stack: ['n8n', 'Gemini', 'Supabase', 'pgvector', 'Zod'],
+      stack: ['n8n', 'Gemini (Vertex AI)', 'LangChain', 'Supabase', 'pgvector', 'Zod', 'Python', 'Figma'],
+      projects: ['salesmind-outreach', 'salesmind-content-engine'],
     },
     {
       id: 'coveeco',
@@ -126,17 +157,23 @@ export const PROFILE: Profile = {
       place: { fr: 'Thaïlande', en: 'Thailand' },
       start: '2025-01',
       end: '2025-07',
+      context: {
+        fr: "Plateforme d'un resort d'environ 30 chambres (environ 600 clients par mois), construite seul du schéma de base de données à la production.",
+        en: 'Platform for a ~30-room resort (~600 guests a month), built solo from database schema to production.',
+      },
       highlights: {
         fr: [
-          "Plateforme hôtelière construite seul (Next.js, Supabase, PostgreSQL), mise en production en environ 6 semaines.",
-          "Fonctions IA (Claude, GPT-4o) pour l'équipe : préparation de contenu de ~30 à ~5 minutes par tâche.",
+          'Schéma Next.js App Router + Supabase + PostgreSQL conçu de bout en bout ; MVP en production en environ 6 semaines.',
+          "Fonctions IA (Claude Sonnet, GPT-4o) pour le contenu destiné aux clients et l'automatisation des tâches de l'équipe : préparation de contenu de ~30 à ~5 minutes par tâche.",
+          'Exploitation sur Vercel + Supabase : environ 80 utilisateurs par jour, pic d’environ 12 simultanés, environ 180 $ de LLM par mois.',
         ],
         en: [
-          'Hospitality platform built solo (Next.js, Supabase, PostgreSQL), in production in ~6 weeks.',
-          'AI features (Claude, GPT-4o) for staff: content prep from ~30 to ~5 minutes per task.',
+          'Next.js App Router + Supabase + PostgreSQL schema designed end to end; MVP in production in ~6 weeks.',
+          'AI features (Claude Sonnet, GPT-4o) for guest-facing content and staff workflow automation: content prep from ~30 to ~5 minutes per task.',
+          'Run on Vercel + Supabase: ~80 daily users, ~12 concurrent at peak, ~$180/month of LLM spend.',
         ],
       },
-      stack: ['Next.js', 'Supabase', 'PostgreSQL', 'Claude', 'GPT-4o', 'Vercel'],
+      stack: ['Next.js 14', 'TypeScript', 'Supabase', 'PostgreSQL', 'Claude Sonnet', 'GPT-4o', 'Vercel'],
     },
     {
       id: 'sportfinder',
@@ -145,11 +182,23 @@ export const PROFILE: Profile = {
       place: { fr: 'Bruxelles, Belgique', en: 'Brussels, Belgium' },
       start: '2024-03',
       end: '2024-06',
-      highlights: {
-        fr: ["Fonctionnalités de bout en bout sur une app de rencontres sportives, dans une équipe de 4 développeurs."],
-        en: ['End-to-end features on a sports-matching web app, in a 4-engineer team.'],
+      context: {
+        fr: "Stage de 4 mois dans une équipe produit de 4 développeurs, sur une application de mise en relation de sportifs.",
+        en: '4-month internship in a 4-developer product team, on a sports-matching web app.',
       },
-      stack: ['React', 'PHP', 'MySQL'],
+      highlights: {
+        fr: [
+          'Fonctionnalités livrées de bout en bout, du schéma de base de données à l’interface, au rythme des sprints de l’équipe.',
+          'Environ 8 composants React et 6 contrôleurs Symfony pour la mise en relation et les profils, relus et fusionnés par l’équipe.',
+          '5 tables MySQL conçues et migrées (mise en relation, profils), avec index et clés étrangères adaptés aux requêtes.',
+        ],
+        en: [
+          'Features shipped end to end, from database schema to UI, at the team’s sprint pace.',
+          '~8 React components and 6 Symfony controllers for matching and profiles, reviewed and merged by the team.',
+          '5 MySQL tables designed and migrated (matching, profiles), with indexes and foreign keys tuned to the queries.',
+        ],
+      },
+      stack: ['React', 'Symfony', 'PHP', 'JavaScript', 'MySQL'],
     },
     {
       id: 'epfc',
@@ -158,24 +207,81 @@ export const PROFILE: Profile = {
       place: { fr: 'Bruxelles, Belgique', en: 'Brussels, Belgium' },
       start: '2023-09',
       end: '2024-06',
+      context: {
+        fr: 'Programme du soir de 10 mois pour adultes en reconversion, mené en parallèle de mes propres études de développeur.',
+        en: '10-month evening programme for adults changing careers, run alongside my own web-developer studies.',
+      },
       highlights: {
-        fr: ["Environ 120 heures de cours de développement web pour adultes ; 6 apprenants sur 7 ont réussi."],
-        en: ['~120 hours teaching web development to adults; 6 of 7 passed.'],
+        fr: [
+          "Environ 120 heures de cours en direct : HTML, CSS, JavaScript moderne, bases de Git.",
+          '6 apprenants sur 7 ont réussi l’évaluation finale.',
+          'Supports de cours, exercices pratiques et séances de relecture de code, réutilisés pour les promotions suivantes.',
+        ],
+        en: [
+          '~120 hours of live teaching: HTML, CSS, modern JavaScript, Git basics.',
+          '6 of 7 learners passed the final assessment.',
+          'Course materials, hands-on exercises and code-review sessions, reused for later cohorts.',
+        ],
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'Git'],
     },
     {
-      id: 'customer-service',
-      role: { fr: 'Relation client et vente', en: 'Customer service & sales' },
-      company: 'Centres d’appels (Belgique)',
+      id: 'n-allo',
+      role: { fr: 'Conseiller suivi COVID (contact tracing)', en: 'COVID contact-tracing advisor' },
+      company: 'N-Allo',
       place: { fr: 'Belgique', en: 'Belgium' },
-      // Exact dates not documented in the vault (moi/experiences): no invented dates.
       start: null,
       end: null,
-      period: { fr: "environ 8 ans, jusqu'en 2022", en: '~8 years, until 2022' },
+      period: { fr: 'environ 2 ans, vers 2020–2022', en: '~2 years, around 2020–2022' },
       highlights: {
-        fr: ["Environ 8 ans de relation client et de vente par téléphone, en français et en néerlandais (dont suivi COVID et vente télécom), et examinateur TOEFL."],
-        en: ['~8 years of phone customer service and sales in French and Dutch (including COVID contact tracing and telecom sales), plus TOEFL examiner.'],
+        fr: [
+          'Appels entrants et sortants à fort volume, auprès de personnes souvent inquiètes.',
+          'Suivi de dossiers selon des protocoles stricts, confidentialité de données de santé.',
+        ],
+        en: [
+          'High-volume inbound and outbound calls, often with worried people.',
+          'Case follow-up under strict protocols, confidentiality of health data.',
+        ],
+      },
+      stack: [],
+    },
+    {
+      id: 'call-centres',
+      role: { fr: 'Conseiller relation client et vente', en: 'Customer service & sales advisor' },
+      company: 'Be Connected + autres centres d’appels',
+      place: { fr: 'Belgique', en: 'Belgium' },
+      start: null,
+      end: null,
+      period: { fr: "environ 6 ans au total, jusqu'en 2022", en: '~6 years in total, until 2022' },
+      highlights: {
+        fr: [
+          'Be Connected (environ 1 an) : vente de produits télécom par téléphone, argumentaire, objections, conclusion, saisie CRM.',
+          'Plusieurs autres centres d’appels : vente et support sur le marché belge, en français et en néerlandais.',
+        ],
+        en: [
+          'Be Connected (~1 year): telecom sales by phone, pitch, objections, closing, CRM entry.',
+          'Several other call centres: sales and support on the Belgian market, in French and Dutch.',
+        ],
+      },
+      stack: [],
+    },
+    {
+      id: 'toefl',
+      role: { fr: 'Examinateur et surveillant TOEFL', en: 'TOEFL examiner & invigilator' },
+      company: 'Centre d’examens',
+      place: { fr: 'Belgique', en: 'Belgium' },
+      start: null,
+      end: null,
+      period: { fr: 'environ 1 an, vers 2021–2022', en: '~1 year, around 2021–2022' },
+      highlights: {
+        fr: [
+          'Sessions pour des candidats visant un poste à la Commission européenne, selon les procédures officielles de certification.',
+          'Vérification des identités et des documents, tenue des registres, accueil de candidats sous stress.',
+        ],
+        en: [
+          'Sessions for candidates aiming at European Commission jobs, under official certification procedures.',
+          'Identity and document checks, record keeping, welcoming candidates under stress.',
+        ],
       },
       stack: [],
     },
@@ -187,6 +293,10 @@ export const PROFILE: Profile = {
       start: '2022-09',
       end: '2024-11',
       grade: { fr: 'Grande distinction', en: 'Great Distinction' },
+      note: {
+        fr: 'Travail de fin d’études : Sharetable, plateforme de mise en relation (React), défendu en novembre 2024.',
+        en: 'Final project: Sharetable, a connection platform (React), defended in November 2024.',
+      },
     },
     {
       title: { fr: 'Management', en: 'Management' },
@@ -200,27 +310,57 @@ export const PROFILE: Profile = {
     {
       id: 'ai',
       label: { fr: 'IA générative', en: 'GenAI' },
-      items: ['Claude (Haiku / Sonnet / Opus)', 'Claude Code', 'MCP', 'RAG', 'agents & multi-agent', 'structured outputs (Zod)', 'evals', 'model routing', 'OpenAI', 'Gemini', 'Groq'],
+      items: [
+        'Claude (Haiku / Sonnet / Opus)',
+        'Claude Code',
+        'MCP (serveurs et outils)',
+        'agents & sous-agents',
+        'RAG',
+        'embeddings / pgvector',
+        'tool use',
+        'structured outputs (JSON schema + Zod)',
+        'evals',
+        'prompt engineering',
+        'OpenAI',
+        'Gemini',
+        'Groq (Whisper, gpt-oss)',
+        'faster-whisper (local)',
+        'LangChain',
+      ],
+    },
+    {
+      id: 'patterns',
+      label: { fr: 'Patterns LLM', en: 'LLM patterns' },
+      items: [
+        'routage par complexité (gratuit → payant)',
+        'cascade de correction Zod',
+        'disjoncteur',
+        'mémoire des erreurs',
+        'anonymisation des données personnelles (RGPD)',
+        'validation humaine des champs IA',
+        "séparation IA / code (l'IA ne calcule pas)",
+        'modèle de secours par appel',
+      ],
     },
     {
       id: 'dev',
       label: { fr: 'Développement', en: 'Engineering' },
-      items: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Python', 'PostgreSQL', 'Supabase', 'pgvector', 'SQLite', 'REST'],
+      items: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Python', 'PHP', 'Symfony', 'Laravel', 'Bash', 'PostgreSQL', 'Supabase (RLS)', 'SQLite', 'MySQL', 'REST', 'Vitest', 'Three.js / React Three Fiber'],
     },
     {
       id: 'automation',
       label: { fr: 'Automatisation', en: 'Automation' },
-      items: ['n8n (self-hosted)', 'webhooks', 'cron', 'Telegram / email alerts', 'Google APIs'],
+      items: ['n8n self-hosted (SDK, sous-workflows, workflows d’erreur)', 'webhooks', 'cron', 'Google APIs (Gmail, Sheets)', 'Instagram Graph API', 'LinkedIn API', 'Telegram', 'Stripe', 'Windows UI Automation'],
     },
     {
       id: 'infra',
       label: { fr: 'Infra', en: 'Infra' },
-      items: ['Docker', 'Caddy', 'VPS (Debian)', 'restic', 'Vercel', 'Cloudflare', 'Git'],
+      items: ['Docker Compose', 'Caddy', 'VPS Debian (UFW, fail2ban, SSH par clé)', 'restic', 'Syncthing', 'systemd', 'Vercel', 'Cloudflare', 'Git / GitHub'],
     },
     {
       id: 'field',
       label: { fr: 'Terrain', en: 'Field' },
-      items: ['découverte client / client discovery', 'adoption & formation / adoption & training', 'documentation', 'FR · EN · NL'],
+      items: ['découverte client', 'vente consultative', 'adoption & formation', 'documentation', 'FR · EN · NL'],
     },
   ],
   languages: [
@@ -228,5 +368,48 @@ export const PROFILE: Profile = {
     { name: { fr: 'Anglais', en: 'English' }, level: { fr: 'C1', en: 'C1' } },
     { name: { fr: 'Néerlandais', en: 'Dutch' }, level: { fr: 'B1', en: 'B1' } },
     { name: { fr: 'Thaï', en: 'Thai' }, level: { fr: 'A2', en: 'A2' } },
+  ],
+  keyNumbers: [
+    { value: '~70', label: { fr: 'visas DTV vendus en 6 mois (~95 000 €)', en: 'DTV visas sold in 6 months (~€95k)' }, command: 'experience visa-center' },
+    { value: '1 % → 7 %', label: { fr: 'conversion en leads qualifiés (SalesMind)', en: 'qualified-lead conversion (SalesMind)' }, command: 'experience salesmind' },
+    { value: '×2,4', label: { fr: 'taux de réponse grâce au RAG (SalesMind)', en: 'reply rate with RAG (SalesMind)' }, command: 'project salesmind-outreach' },
+    { value: '44', label: { fr: 'outils MCP dans mon CRM de vente', en: 'MCP tools in my sales CRM' }, command: 'project visa-crm' },
+    { value: '5', label: { fr: 'agents IA dans une démo publique en direct', en: 'AI agents in a live public demo' }, command: 'project brain-office-3d' },
+    { value: '~8 ans', label: { fr: 'de relation client et de vente', en: 'of customer service and sales' }, command: 'experience call-centres' },
+    { value: '4', label: { fr: 'langues : FR, EN, NL, TH', en: 'languages: FR, EN, NL, TH' }, command: 'languages' },
+  ],
+  services: [
+    {
+      title: { fr: 'Agents IA en production', en: 'AI agents in production' },
+      text: {
+        fr: "Des agents Claude branchés sur vos outils (serveur MCP), avec garde-fous, journal et validation humaine là où il faut.",
+        en: 'Claude agents wired into your tools (MCP server), with guardrails, logging and human approval where it matters.',
+      },
+      command: 'project visa-crm',
+    },
+    {
+      title: { fr: 'Automatisation n8n', en: 'n8n automation' },
+      text: {
+        fr: "Des workflows qui tournent seuls (leads, e-mails, veille, rapports), avec alertes d'erreur et modèles de secours.",
+        en: 'Workflows that run on their own (leads, emails, monitoring, reports), with error alerts and fallback models.',
+      },
+      command: 'project brain-office-3d',
+    },
+    {
+      title: { fr: 'Applications web avec IA', en: 'AI-powered web apps' },
+      text: {
+        fr: 'Next.js + Postgres, du schéma de base de données à la production, avec les calculs en code et le jugement à l’IA.',
+        en: 'Next.js + Postgres, from database schema to production, with calculations in code and judgement left to the AI.',
+      },
+      command: 'experience coveeco',
+    },
+    {
+      title: { fr: 'Déploiement terrain et formation', en: 'Field deployment and training' },
+      text: {
+        fr: "Je m'installe avec l'équipe, je vois où le travail bloque, je construis, je forme et je vérifie que l'outil est vraiment utilisé.",
+        en: 'I sit with the team, see where the work stalls, build, train people and check the tool is actually used.',
+      },
+      command: 'experience epfc',
+    },
   ],
 }

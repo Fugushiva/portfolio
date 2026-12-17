@@ -108,7 +108,65 @@ describe('commands', () => {
   })
 
   it('does not invent dates for the undocumented call-centre years', () => {
-    expect(text(run('experience customer-service', ctx()).blocks)).toContain("environ 8 ans, jusqu'en 2022")
+    expect(text(run('experience call-centres', ctx()).blocks)).toContain("environ 6 ans au total, jusqu'en 2022")
+    expect(text(run('experience n-allo', ctx()).blocks)).toContain('environ 2 ans')
+    for (const id of ['n-allo', 'call-centres', 'toefl']) {
+      const e = PROFILE.experience.find((x) => x.id === id)!
+      expect(e.start, id).toBeNull()
+      expect(e.period, id).toBeDefined()
+    }
+  })
+
+  it('shows context and related projects in an experience', () => {
+    const out = text(run('experience salesmind', ctx()).blocks)
+    expect(out).toContain('Refonte LLM')
+    expect(out).toContain('project salesmind-outreach')
+  })
+
+  it('every experience has at least 2 highlights in both languages', () => {
+    for (const e of PROFILE.experience) {
+      expect(e.highlights.fr.length, e.id).toBeGreaterThanOrEqual(2)
+      expect(e.highlights.en.length, e.id).toBe(e.highlights.fr.length)
+    }
+  })
+
+  it('stats and services point to real commands', () => {
+    for (const k of PROFILE.keyNumbers) expect(text(run(k.command, ctx()).blocks), k.command).not.toContain('"tone":"error"')
+    for (const sv of PROFILE.services) expect(text(run(sv.command, ctx()).blocks), sv.command).not.toContain('"tone":"error"')
+    expect(text(run('stats', ctx()).blocks)).toContain('1 % → 7 %')
+    expect(text(run('services', ctx()).blocks)).toContain('Agents IA en production')
+  })
+
+  it('timeline lists every experience', () => {
+    const out = text(run('timeline', ctx()).blocks)
+    for (const e of PROFILE.experience) expect(out).toContain(`experience ${e.id}`)
+  })
+
+  it('searches projects, experiences and skills, accents ignored', () => {
+    const out = text(run('search agents', ctx()).blocks)
+    expect(out).toContain('project visa-crm')
+    expect(out).toContain('project brain-office-3d')
+    expect(text(run('search equipe', ctx()).blocks)).toContain('experience')
+    expect(text(run('search n8n', ctx()).blocks)).toContain('skills --automation')
+    expect(text(run('search zzzqqq', ctx()).blocks)).toContain('Rien trouvé')
+    expect(text(run('search', ctx()).blocks)).toContain('Usage')
+  })
+
+  it('man documents a command with clickable examples', () => {
+    const out = text(run('man search', ctx()).blocks)
+    expect(out).toContain('search agents')
+    expect(out).toContain('grep')
+    expect(text(run('man sudo', ctx()).blocks)).toContain('Pas de manuel')
+  })
+
+  it('tree lists every project file and random opens a project', () => {
+    const out = text(run('tree', ctx()).blocks)
+    for (const p of PROJECTS) expect(out).toContain(`${p.slug}.md`)
+    expect(text(run('random', ctx()).blocks)).toContain('Projet tiré au hasard')
+  })
+
+  it('skills accepts the patterns group', () => {
+    expect(text(run('skills --patterns', ctx()).blocks)).toContain('disjoncteur')
   })
 
   it('resolves aliases', () => {

@@ -66,7 +66,7 @@ function experienceSummary(ctx: Context): Block {
 }
 
 // Files of the ls / cd / cat metaphor.
-const ROOT_FILES = ['about.txt', 'experience.txt', 'skills.txt', 'contact.txt', 'projects/']
+const ROOT_FILES = ['about.txt', 'experience.txt', 'skills.txt', 'stats.txt', 'services.txt', 'contact.txt', 'projects/']
 
 function readFile(name: string, ctx: Context): CommandResult | undefined {
   const file = name.replace(/^~\//, '').replace(/^\.\//, '')
@@ -86,6 +86,10 @@ function readFile(name: string, ctx: Context): CommandResult | undefined {
       return run('skills', ctx)
     case 'contact.txt':
       return run('contact', ctx)
+    case 'stats.txt':
+      return run('stats', ctx)
+    case 'services.txt':
+      return run('services', ctx)
     default:
       return undefined
   }
@@ -183,8 +187,15 @@ export const COMMANDS: Command[] = [
         blocks: [
           { kind: 'heading', text: `${exp.role[ctx.locale]} — ${exp.company}` },
           { kind: 'text', text: `${formatPeriod(exp, ctx)} · ${exp.place[ctx.locale]}`, tone: 'muted' },
+          ...(exp.context ? [{ kind: 'text' as const, text: exp.context[ctx.locale] }] : []),
           { kind: 'list', items: exp.highlights[ctx.locale] },
           ...(exp.stack.length ? [{ kind: 'text' as const, text: `${s.labels.stack} : ${exp.stack.join(' · ')}`, tone: 'muted' as const }] : []),
+          ...(exp.projects?.length
+            ? [
+                { kind: 'text' as const, text: `${s.relatedProjects} :`, tone: 'muted' as const },
+                { kind: 'commands' as const, items: exp.projects.map((slug) => ({ command: `project ${slug}` })) },
+              ]
+            : []),
         ],
       }
     },
@@ -198,7 +209,9 @@ export const COMMANDS: Command[] = [
         {
           kind: 'list',
           items: ctx.profile.education.map(
-            (e) => `${e.title[ctx.locale]} — ${e.school} · ${e.start.slice(0, 4)}–${e.end.slice(0, 4)} · ${e.grade[ctx.locale]}`,
+            (e) =>
+              `${e.title[ctx.locale]} — ${e.school} · ${e.start.slice(0, 4)}–${e.end.slice(0, 4)} · ${e.grade[ctx.locale]}` +
+              (e.note ? `\n  ${e.note[ctx.locale]}` : ''),
           ),
         },
       ],
@@ -249,7 +262,65 @@ export const COMMANDS: Command[] = [
     },
   },
 
+  {
+    name: 'timeline',
+    aliases: ['parcours', 'career'],
+    group: 'profile',
+    examples: ['timeline'],
+    run: (_i, ctx) => {
+      const s = t(ctx)
+      return {
+        blocks: [
+          { kind: 'text', text: s.timelineIntro, tone: 'muted' },
+          {
+            kind: 'commands',
+            items: ctx.profile.experience.map((e) => ({
+              command: `experience ${e.id}`,
+              description: `${formatPeriod(e, ctx)} — ${e.role[ctx.locale]} · ${e.company}`,
+            })),
+          },
+          {
+            kind: 'list',
+            items: ctx.profile.education.map((e) => `${e.start.slice(0, 4)}–${e.end.slice(0, 4)} — ${e.title[ctx.locale]} · ${e.school}`),
+          },
+        ],
+      }
+    },
+  },
+  {
+    name: 'stats',
+    aliases: ['numbers', 'chiffres', 'kpi'],
+    group: 'profile',
+    examples: ['stats'],
+    run: (_i, ctx) => ({
+      blocks: [
+        { kind: 'text', text: t(ctx).statsIntro, tone: 'muted' },
+        { kind: 'commands', items: ctx.profile.keyNumbers.map((k) => ({ command: k.command, description: `${k.value} — ${k.label[ctx.locale]}` })) },
+      ],
+    }),
+  },
+
   // Projects
+  {
+    name: 'search',
+    aliases: ['grep', 'find', 'cherche'],
+    group: 'projects',
+    usage: 'search <word>',
+    examples: ['search agents', 'search n8n', 'search mcp', 'search visa'],
+    run: ({ args }, ctx) => {
+      const s = t(ctx)
+      const query = args.join(' ').trim()
+      if (!query) return { blocks: [{ kind: 'text', text: s.searchUsage, tone: 'muted' }] }
+      const hits = search(query, ctx)
+      if (hits.length === 0) return { blocks: [{ kind: 'text', text: s.searchNone(query), tone: 'muted' }] }
+      return {
+        blocks: [
+          { kind: 'text', text: s.searchFound(hits.length, query) },
+          { kind: 'commands', items: hits },
+        ],
+      }
+    },
+  },
   {
     name: 'projects',
     aliases: ['work', 'portfolio'],
@@ -356,7 +427,46 @@ export const COMMANDS: Command[] = [
     },
   },
 
+  {
+    name: 'tree',
+    group: 'projects',
+    examples: ['tree'],
+    run: (_i, ctx) => {
+      const files = ROOT_FILES.filter((f) => !f.endsWith('/'))
+      const lines = ['~', ...files.map((f) => `├── ${f}`), '└── projects/']
+      ctx.projects.forEach((p, i) => lines.push(`    ${i === ctx.projects.length - 1 ? '└──' : '├──'} ${p.slug}.md`))
+      return { blocks: [{ kind: 'ascii', text: lines.join('\n') }] }
+    },
+  },
+  {
+    name: 'random',
+    aliases: ['shuffle', 'surprise'],
+    group: 'projects',
+    examples: ['random'],
+    run: (_i, ctx) => {
+      const p = ctx.projects[Math.floor(Math.random() * ctx.projects.length)]
+      return { blocks: [{ kind: 'text', text: t(ctx).randomIntro, tone: 'muted' }, ...projectBlocks(p, ctx)] }
+    },
+  },
+
   // Contact
+  {
+    name: 'services',
+    aliases: ['offer', 'offre', 'hire-me'],
+    group: 'contact',
+    examples: ['services'],
+    run: (_i, ctx) => {
+      const s = t(ctx)
+      const blocks: Block[] = [{ kind: 'text', text: s.servicesIntro }]
+      for (const sv of ctx.profile.services) {
+        blocks.push({ kind: 'heading', text: sv.title[ctx.locale] })
+        blocks.push({ kind: 'text', text: sv.text[ctx.locale] })
+        blocks.push({ kind: 'commands', items: [{ command: sv.command }] })
+      }
+      blocks.push({ kind: 'text', text: s.servicesOutro, tone: 'accent' })
+      return { blocks }
+    },
+  },
   {
     name: 'contact',
     group: 'contact',
@@ -396,6 +506,29 @@ export const COMMANDS: Command[] = [
     name: 'hire',
     group: 'contact',
     run: (_i, ctx) => ({ blocks: [], effect: { type: 'navigate', href: `/${ctx.locale}#contact` } }),
+  },
+
+  {
+    name: 'man',
+    group: 'help',
+    usage: 'man <command>',
+    examples: ['man project', 'man search', 'man skills'],
+    run: ({ args }, ctx) => {
+      const s = t(ctx)
+      if (args.length === 0) return { blocks: [{ kind: 'text', text: s.manUsage, tone: 'muted' }] }
+      const c = findCommand(args[0])
+      if (!c || c.hidden) return { blocks: [{ kind: 'text', text: s.manNone(args[0]), tone: 'error' }] }
+      const rows = [{ key: s.manLabels.usage, value: c.usage ?? c.name }]
+      if (c.aliases?.length) rows.push({ key: s.manLabels.aliases, value: c.aliases.join(', ') })
+      return {
+        blocks: [
+          { kind: 'heading', text: `${c.name} — ${s.describe[c.name] ?? ''}` },
+          { kind: 'kv', rows },
+          { kind: 'text', text: `${s.manLabels.examples} :`, tone: 'muted' },
+          { kind: 'commands', items: (c.examples ?? [c.name]).map((e) => ({ command: e })) },
+        ],
+      }
+    },
   },
 
   // Agents (phase 5 of the roadmap — not wired yet)
@@ -472,7 +605,7 @@ export function suggestionsAfter(lastCommand: string | undefined, ctx: Context):
   switch (name) {
     case 'whoami':
     case 'about':
-      return ['experience', 'projects', 'skills', 'contact']
+      return ['timeline', 'stats', 'projects', 'services']
     case 'projects':
     case 'ls':
       return [`project ${showcase.slug}`, 'projects --tag agents', 'stack', 'contact']
@@ -483,7 +616,59 @@ export function suggestionsAfter(lastCommand: string | undefined, ctx: Context):
       return ['experience visa-center', 'education', 'skills', 'projects']
     case 'contact':
       return ['email', 'hire', 'projects', 'help']
+    case 'stats':
+    case 'timeline':
+      return ['experience visa-center', 'projects --tag agents', 'services', 'contact']
+    case 'services':
+      return ['contact', 'hire', 'stats', 'projects']
+    case 'search':
+      return ['search n8n', 'search mcp', 'projects', 'help']
     default:
-      return ['whoami', 'projects', 'experience', 'contact', 'help']
+      return ['whoami', 'stats', 'projects', 'search agents', 'contact']
   }
+}
+
+// ─── Search ─────────────────────────────────────────────────────────────────
+
+/** Lower-case, accents removed: "Équipe" matches "equipe". */
+function normalize(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
+/** Short excerpt around the first match. */
+function excerpt(text: string, q: string): string {
+  const i = normalize(text).indexOf(q)
+  if (i < 0) return text.slice(0, 90)
+  const start = Math.max(0, i - 35)
+  const end = Math.min(text.length, i + q.length + 55)
+  return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`
+}
+
+/** Every word of the query must appear; results point to the command that shows them. */
+export function search(query: string, ctx: Context): { command: string; description: string }[] {
+  const words = normalize(query).split(/\s+/).filter(Boolean)
+  const matches = (text: string) => words.every((w) => normalize(text).includes(w))
+  const hits: { command: string; description: string }[] = []
+
+  for (const p of ctx.projects) {
+    const c = getProjectCopy(p, ctx.locale)
+    const fields = [c.title, c.headline, c.description, c.architecture, c.category, p.stack.join(' '), p.tags.join(' ')]
+    const all = fields.join(' \n ')
+    if (matches(all)) {
+      const where = fields.find((f) => normalize(f).includes(words[0])) ?? c.headline
+      hits.push({ command: `project ${p.slug}`, description: `${c.title.split(' — ')[0]} — ${excerpt(where, words[0])}` })
+    }
+  }
+  for (const e of ctx.profile.experience) {
+    const fields = [e.role[ctx.locale], e.company, e.context?.[ctx.locale] ?? '', ...e.highlights[ctx.locale], e.stack.join(' ')]
+    if (matches(fields.join(' \n '))) {
+      const where = fields.find((f) => normalize(f).includes(words[0])) ?? e.role[ctx.locale]
+      hits.push({ command: `experience ${e.id}`, description: `${e.company} — ${excerpt(where, words[0])}` })
+    }
+  }
+  for (const g of ctx.profile.skills) {
+    const items = g.items.filter((i) => words.every((w) => normalize(`${g.label[ctx.locale]} ${i}`).includes(w)))
+    if (items.length) hits.push({ command: `skills --${g.id}`, description: `${g.label[ctx.locale]} — ${items.slice(0, 4).join(', ')}` })
+  }
+  return hits
 }
