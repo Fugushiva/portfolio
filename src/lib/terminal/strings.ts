@@ -66,6 +66,20 @@ export interface Strings {
     backToSite: string
     tutorialButton: string
   }
+  panel: {
+    title: string
+    filter: string
+    noMatch: string
+    hide: string
+    show: string
+    open: string
+    close: string
+    soon: string
+    agentsTagHint: string
+    sections: Record<'start' | 'career' | 'projects' | 'contact' | 'agents' | 'nav', string>
+  }
+  boot: (projects: number, experiences: number) => string[]
+  skipHint: string
 }
 
 const fr: Strings = {
@@ -180,6 +194,32 @@ const fr: Strings = {
     backToSite: 'Retour au site',
     tutorialButton: 'Visite guidée',
   },
+  panel: {
+    title: 'Commandes',
+    filter: 'Filtrer les commandes…',
+    noMatch: 'Aucune commande ne correspond.',
+    hide: 'Masquer le panneau',
+    show: 'Afficher les commandes',
+    open: 'Commandes',
+    close: 'Fermer',
+    soon: 'bientôt',
+    agentsTagHint: 'projets avec agents IA',
+    sections: {
+      start: 'Pour commencer',
+      career: 'Parcours',
+      projects: 'Projets',
+      contact: 'Contact',
+      agents: 'Agents IA — bientôt',
+      nav: 'Terminal',
+    },
+  },
+  boot: (projects, experiences) => [
+    'cv-os 2.0 — démarrage…',
+    `profil chargé · ${experiences} expériences`,
+    `${projects} projets indexés`,
+    'prêt.',
+  ],
+  skipHint: 'Appuyez sur une touche pour tout afficher.',
 }
 
 const en: Strings = {
@@ -294,6 +334,32 @@ const en: Strings = {
     backToSite: 'Back to site',
     tutorialButton: 'Guided tour',
   },
+  panel: {
+    title: 'Commands',
+    filter: 'Filter commands…',
+    noMatch: 'No command matches.',
+    hide: 'Hide panel',
+    show: 'Show commands',
+    open: 'Commands',
+    close: 'Close',
+    soon: 'soon',
+    agentsTagHint: 'projects with AI agents',
+    sections: {
+      start: 'Getting started',
+      career: 'Career',
+      projects: 'Projects',
+      contact: 'Contact',
+      agents: 'AI agents — soon',
+      nav: 'Terminal',
+    },
+  },
+  boot: (projects, experiences) => [
+    'cv-os 2.0 — booting…',
+    `profile loaded · ${experiences} experiences`,
+    `${projects} projects indexed`,
+    'ready.',
+  ],
+  skipHint: 'Press any key to show everything.',
 }
 
 export const STRINGS: Record<Locale, Strings> = { fr, en }
