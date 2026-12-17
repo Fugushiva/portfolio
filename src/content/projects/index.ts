@@ -5,6 +5,9 @@
 import type { Locale, Project, ProjectCopy } from './types'
 import { hexToRgb } from './types'
 
+import visaCrm from './visa-crm'
+import brainOffice3d from './brain-office-3d'
+import hermes from './hermes'
 import veilleSpotify from './veille-spotify'
 import jobnomad from './jobnomad'
 import instagramCommentToDm from './instagram-comment-to-dm'
@@ -14,6 +17,9 @@ import salesmindContentEngine from './salesmind-content-engine'
 import veilleHuggingface from './veille-huggingface'
 
 export const PROJECTS: Project[] = [
+  visaCrm,
+  brainOffice3d,
+  hermes,
   veilleSpotify,
   jobnomad,
   instagramCommentToDm,

@@ -30,6 +30,13 @@ export function useCountUp(
       return
     }
 
+    // Values that are not a single number ("Live", "24/7") are shown as is:
+    // animating them used to flash "0Live" / "024/7" for a second.
+    if (!/^[^0-9]*[0-9.,]+[^0-9]*$/.test(rawValue)) {
+      setDisplay(rawValue)
+      return
+    }
+
     const { num, prefix, suffix } = parseValue(rawValue)
 
     // Reset
