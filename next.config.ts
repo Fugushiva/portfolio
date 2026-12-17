@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const config: NextConfig = {
   reactStrictMode: true,
 
+  // Next 16.5 `next dev` writes agent instructions into AGENTS.md on every
+  // run; the repo keeps its own AGENTS.md, so both generators are off.
+  agentRules: false,
+
   // Strip console.* in prod (keeps error/warn) — small but every byte matters.
   compiler: {
     removeConsole: { exclude: ['error', 'warn'] },
@@ -21,6 +25,7 @@ const config: NextConfig = {
       'gsap',
     ],
     serverActions: { bodySizeLimit: '2mb' },
+    agentUpgrade: false,
   },
 
   images: {

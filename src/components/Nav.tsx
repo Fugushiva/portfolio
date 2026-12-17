@@ -202,6 +202,14 @@ export default function Nav({ isReady }: NavProps) {
       },
     },
     {
+      id:     'action-cv-terminal',
+      type:   'action' as const,
+      icon:   '>_',
+      label:  locale === 'fr' ? 'CV interactif (terminal)' : 'Interactive CV (terminal)',
+      hint:   `/${locale}/cv`,
+      action: () => router.push(`/${locale}/cv`),
+    },
+    {
       id:     'action-copy-email',
       type:   'action' as const,
       icon:   '⎘',

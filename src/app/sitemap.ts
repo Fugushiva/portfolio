@@ -43,6 +43,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: hreflangAlternates,
     },
+    // Interactive CV (terminal) — French + English
+    ...(['fr', 'en'] as const).map((locale) => ({
+      url: `${BASE_URL}/${locale}/cv`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      alternates: {
+        languages: {
+          fr: `${BASE_URL}/fr/cv`,
+          en: `${BASE_URL}/en/cv`,
+          'x-default': `${BASE_URL}/fr/cv`,
+        },
+      },
+    })),
     // Privacy Policy — French
     {
       url: `${BASE_URL}/fr/privacy-policy`,
