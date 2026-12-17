@@ -107,14 +107,21 @@ describe('commands', () => {
     expect(run('tuto', ctx()).effect).toEqual({ type: 'tutorial' })
   })
 
-  it('does not invent dates for the undocumented call-centre years', () => {
-    expect(text(run('experience call-centres', ctx()).blocks)).toContain("environ 6 ans au total, jusqu'en 2022")
-    expect(text(run('experience n-allo', ctx()).blocks)).toContain('environ 2 ans')
-    for (const id of ['n-allo', 'call-centres', 'toefl']) {
-      const e = PROFILE.experience.find((x) => x.id === id)!
-      expect(e.start, id).toBeNull()
-      expect(e.period, id).toBeDefined()
+  it('keeps call-centre and TOEFL jobs off the portfolio (decision of 2026-12-17)', () => {
+    const ids = PROFILE.experience.map((e) => e.id)
+    for (const id of ['n-allo', 'call-centres', 'toefl']) expect(ids).not.toContain(id)
+    const all = JSON.stringify(PROFILE).toLowerCase()
+    for (const word of ['centre d’appel', "centre d'appel", 'call centre', 'call-centre', 'toefl', 'n-allo', 'be connected']) {
+      expect(all, word).not.toContain(word)
     }
+  })
+
+  it('describes the latest facts given by Jérôme', () => {
+    expect(text(run('experience coveeco', ctx()).blocks)).toContain('plongée')
+    expect(text(run('experience sportfinder', ctx()).blocks)).toContain('Bootstrap')
+    expect(text(run('experience epfc', ctx()).blocks)).toContain('rattrapage')
+    expect(text(run('project hermes', ctx()).blocks)).toContain('27')
+    expect(text(run('project jobnomad', ctx()).blocks)).not.toContain('jobnomad.app')
   })
 
   it('shows context and related projects in an experience', () => {

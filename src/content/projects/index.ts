@@ -23,7 +23,6 @@ import automationBusiness from './automation-business'
 import vaultMcpServer from './vault-mcp-server'
 import linkedinAutoPoster from './linkedin-auto-poster'
 import pegasus from './pegasus'
-import gameKnowledgeBase from './game-knowledge-base'
 
 export const PROJECTS: Project[] = [
   visaCrm,
@@ -45,7 +44,6 @@ export const PROJECTS: Project[] = [
   vaultMcpServer,
   linkedinAutoPoster,
   pegasus,
-  gameKnowledgeBase,
 ]
 
 export function getProject(slug: string): Project | undefined {

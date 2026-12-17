@@ -5,6 +5,8 @@
 // since Oct 2026, human approval applies to AI-proposed fields (other writes
 // are logged). Dates that the vault does not document are never invented:
 // those entries use a free `period` label instead.
+// Call-centre years and the TOEFL job are deliberately not on the portfolio
+// (Jérôme, 2026-12-17); they stay in the vault for customer-service applications.
 
 import type { Locale } from '@/content/projects/types'
 
@@ -75,8 +77,8 @@ export const PROFILE: Profile = {
     linkedin: 'https://www.linkedin.com/in/jerome-delodder-a12b8a1b1/',
   },
   summary: {
-    fr: "Je construis des applications d'IA générative et je m'assure que les gens s'en servent vraiment. En 2026, intégré à l'équipe de vente d'une agence de visas à Bangkok, j'ai construit leur CRM avec des agents Claude et je l'ai utilisé tous les jours ; avant cela, j'ai fait passer la conversion d'un funnel B2B de 1 % à 7 % avec du RAG, des sorties structurées et du routage de modèles. À l'aise dans le code comme face à des utilisateurs non techniques : environ 8 ans de relation client en Belgique et une année à former des adultes.",
-    en: "I build GenAI applications and make sure people actually use them. In 2026 I sat inside a visa agency's sales team in Bangkok, built their CRM with Claude agents and used it every day; before that I lifted a B2B sales funnel's conversion from 1% to 7% with RAG, structured outputs and model routing. Comfortable both in the code and in front of non-technical users: ~8 years of customer-facing work in Belgium and a year teaching adults.",
+    fr: "Je construis des applications d'IA générative et je m'assure que les gens s'en servent vraiment. En 2026, intégré à l'équipe de vente d'une agence de visas à Bangkok, j'ai construit leur CRM avec des agents Claude et je l'ai utilisé tous les jours ; avant cela, j'ai fait passer la conversion d'un funnel B2B de 1 % à 7 % avec du RAG, des sorties structurées et du routage de modèles. À l'aise dans le code comme face à des utilisateurs non techniques : six mois de vente sur le terrain et une année à former des adultes.",
+    en: "I build GenAI applications and make sure people actually use them. In 2026 I sat inside a visa agency's sales team in Bangkok, built their CRM with Claude agents and used it every day; before that I lifted a B2B sales funnel's conversion from 1% to 7% with RAG, structured outputs and model routing. Comfortable both in the code and in front of non-technical users: six months of field sales and a year teaching adults.",
   },
   experience: [
     {
@@ -158,16 +160,18 @@ export const PROFILE: Profile = {
       start: '2025-01',
       end: '2025-07',
       context: {
-        fr: "Plateforme d'un resort d'environ 30 chambres (environ 600 clients par mois), construite seul du schéma de base de données à la production.",
-        en: 'Platform for a ~30-room resort (~600 guests a month), built solo from database schema to production.',
+        fr: "Site de réservation d'un resort de plongée haut de gamme (environ 30 chambres, environ 600 clients par mois) : plongées personnalisées et location de matériel. Construit seul, du schéma de base de données à la production.",
+        en: 'Booking site for a luxury dive resort (~30 rooms, ~600 guests a month): personalised dives and equipment rental. Built solo, from database schema to production.',
       },
       highlights: {
         fr: [
+          'Réservation en ligne de plongées sur mesure et de location de matériel, avec le séjour.',
           'Schéma Next.js App Router + Supabase + PostgreSQL conçu de bout en bout ; MVP en production en environ 6 semaines.',
           "Fonctions IA (Claude Sonnet, GPT-4o) pour le contenu destiné aux clients et l'automatisation des tâches de l'équipe : préparation de contenu de ~30 à ~5 minutes par tâche.",
           'Exploitation sur Vercel + Supabase : environ 80 utilisateurs par jour, pic d’environ 12 simultanés, environ 180 $ de LLM par mois.',
         ],
         en: [
+          'Online booking of tailored dives and equipment rental, together with the stay.',
           'Next.js App Router + Supabase + PostgreSQL schema designed end to end; MVP in production in ~6 weeks.',
           'AI features (Claude Sonnet, GPT-4o) for guest-facing content and staff workflow automation: content prep from ~30 to ~5 minutes per task.',
           'Run on Vercel + Supabase: ~80 daily users, ~12 concurrent at peak, ~$180/month of LLM spend.',
@@ -189,16 +193,16 @@ export const PROFILE: Profile = {
       highlights: {
         fr: [
           'Fonctionnalités livrées de bout en bout, du schéma de base de données à l’interface, au rythme des sprints de l’équipe.',
-          'Environ 8 composants React et 6 contrôleurs Symfony pour la mise en relation et les profils, relus et fusionnés par l’équipe.',
+          'Environ 8 écrans et composants d’interface (Bootstrap) et 6 contrôleurs Symfony pour la mise en relation et les profils, relus et fusionnés par l’équipe.',
           '5 tables MySQL conçues et migrées (mise en relation, profils), avec index et clés étrangères adaptés aux requêtes.',
         ],
         en: [
           'Features shipped end to end, from database schema to UI, at the team’s sprint pace.',
-          '~8 React components and 6 Symfony controllers for matching and profiles, reviewed and merged by the team.',
+          '~8 screens and UI components (Bootstrap) and 6 Symfony controllers for matching and profiles, reviewed and merged by the team.',
           '5 MySQL tables designed and migrated (matching, profiles), with indexes and foreign keys tuned to the queries.',
         ],
       },
-      stack: ['React', 'Symfony', 'PHP', 'JavaScript', 'MySQL'],
+      stack: ['Symfony', 'PHP', 'Bootstrap', 'JavaScript', 'MySQL'],
     },
     {
       id: 'epfc',
@@ -208,82 +212,24 @@ export const PROFILE: Profile = {
       start: '2023-09',
       end: '2024-06',
       context: {
-        fr: 'Programme du soir de 10 mois pour adultes en reconversion, mené en parallèle de mes propres études de développeur.',
-        en: '10-month evening programme for adults changing careers, run alongside my own web-developer studies.',
+        fr: 'Cours de rattrapage en développement web pour des adultes, donnés le soir sur 10 mois, en parallèle de mes propres études de développeur.',
+        en: 'Remedial web-development classes for adults, taught in the evening over 10 months, alongside my own web-developer studies.',
       },
       highlights: {
         fr: [
           "Environ 120 heures de cours en direct : HTML, CSS, JavaScript moderne, bases de Git.",
           '6 apprenants sur 7 ont réussi l’évaluation finale.',
           'Supports de cours, exercices pratiques et séances de relecture de code, réutilisés pour les promotions suivantes.',
+          "Ce que j'en retiens : transmettre son savoir est très enrichissant, mais ça ne s'improvise pas — chaque séance se prépare en amont.",
         ],
         en: [
           '~120 hours of live teaching: HTML, CSS, modern JavaScript, Git basics.',
           '6 of 7 learners passed the final assessment.',
           'Course materials, hands-on exercises and code-review sessions, reused for later cohorts.',
+          'What I took from it: passing on what you know is very rewarding, but it cannot be improvised — every session is prepared upfront.',
         ],
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'Git'],
-    },
-    {
-      id: 'n-allo',
-      role: { fr: 'Conseiller suivi COVID (contact tracing)', en: 'COVID contact-tracing advisor' },
-      company: 'N-Allo',
-      place: { fr: 'Belgique', en: 'Belgium' },
-      start: null,
-      end: null,
-      period: { fr: 'environ 2 ans, vers 2020–2022', en: '~2 years, around 2020–2022' },
-      highlights: {
-        fr: [
-          'Appels entrants et sortants à fort volume, auprès de personnes souvent inquiètes.',
-          'Suivi de dossiers selon des protocoles stricts, confidentialité de données de santé.',
-        ],
-        en: [
-          'High-volume inbound and outbound calls, often with worried people.',
-          'Case follow-up under strict protocols, confidentiality of health data.',
-        ],
-      },
-      stack: [],
-    },
-    {
-      id: 'call-centres',
-      role: { fr: 'Conseiller relation client et vente', en: 'Customer service & sales advisor' },
-      company: 'Be Connected + autres centres d’appels',
-      place: { fr: 'Belgique', en: 'Belgium' },
-      start: null,
-      end: null,
-      period: { fr: "environ 6 ans au total, jusqu'en 2022", en: '~6 years in total, until 2022' },
-      highlights: {
-        fr: [
-          'Be Connected (environ 1 an) : vente de produits télécom par téléphone, argumentaire, objections, conclusion, saisie CRM.',
-          'Plusieurs autres centres d’appels : vente et support sur le marché belge, en français et en néerlandais.',
-        ],
-        en: [
-          'Be Connected (~1 year): telecom sales by phone, pitch, objections, closing, CRM entry.',
-          'Several other call centres: sales and support on the Belgian market, in French and Dutch.',
-        ],
-      },
-      stack: [],
-    },
-    {
-      id: 'toefl',
-      role: { fr: 'Examinateur et surveillant TOEFL', en: 'TOEFL examiner & invigilator' },
-      company: 'Centre d’examens',
-      place: { fr: 'Belgique', en: 'Belgium' },
-      start: null,
-      end: null,
-      period: { fr: 'environ 1 an, vers 2021–2022', en: '~1 year, around 2021–2022' },
-      highlights: {
-        fr: [
-          'Sessions pour des candidats visant un poste à la Commission européenne, selon les procédures officielles de certification.',
-          'Vérification des identités et des documents, tenue des registres, accueil de candidats sous stress.',
-        ],
-        en: [
-          'Sessions for candidates aiming at European Commission jobs, under official certification procedures.',
-          'Identity and document checks, record keeping, welcoming candidates under stress.',
-        ],
-      },
-      stack: [],
     },
   ],
   education: [
@@ -375,7 +321,6 @@ export const PROFILE: Profile = {
     { value: '×2,4', label: { fr: 'taux de réponse grâce au RAG (SalesMind)', en: 'reply rate with RAG (SalesMind)' }, command: 'project salesmind-outreach' },
     { value: '44', label: { fr: 'outils MCP dans mon CRM de vente', en: 'MCP tools in my sales CRM' }, command: 'project visa-crm' },
     { value: '5', label: { fr: 'agents IA dans une démo publique en direct', en: 'AI agents in a live public demo' }, command: 'project brain-office-3d' },
-    { value: '~8 ans', label: { fr: 'de relation client et de vente', en: 'of customer service and sales' }, command: 'experience call-centres' },
     { value: '4', label: { fr: 'langues : FR, EN, NL, TH', en: 'languages: FR, EN, NL, TH' }, command: 'languages' },
   ],
   services: [
