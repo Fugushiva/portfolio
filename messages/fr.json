@@ -8,6 +8,7 @@
     "about": "About",
     "stack": "Stack",
     "work": "Work",
+    "cv": "CV",
     "process": "Process",
     "contact": "Contact",
     "hire": "Hire me",
@@ -23,6 +24,16 @@
     "cta_contact": "Me contacter",
     "cta_cv": "CV interactif",
     "scroll": "Scroll"
+  },
+  "cvTeaser": {
+    "section": "CV interactif",
+    "title": "Mon CV, en ligne de commande.",
+    "text": "Parcours, projets, chiffres clés, stack : tout se lit dans un vrai terminal. Tapez une commande, cliquez sur une suggestion, ou laissez la visite guidée vous montrer le chemin.",
+    "try": "Essayez :",
+    "cta": "Ouvrir le terminal",
+    "open": "Ouvrir le CV interactif",
+    "hint": "Cliquez pour prendre la main",
+    "live": "en direct"
   },
   "about": {
     "section": "01 — About",

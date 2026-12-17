@@ -97,11 +97,14 @@ function ProgressBar() {
 
 export default function Nav({ isReady }: NavProps) {
   const t = useTranslations('nav')
+  const locale = useLocale()
 
   const NAV_ITEMS = [
     { label: t('about'),   href: '#about'   },
     { label: t('stack'),   href: '#stack'   },
     { label: t('work'),    href: '#work'    },
+    // Not a section: opens the interactive terminal CV page.
+    { label: t('cv'),      href: `/${locale}/cv` },
     { label: t('process'), href: '#process' },
     { label: t('contact'), href: '#contact' },
   ]
@@ -112,7 +115,6 @@ export default function Nav({ isReady }: NavProps) {
   const burgerRef                       = useRef<HTMLButtonElement>(null)
 
   // ── i18n for locale switching in palette ────────────────────────────────────
-  const locale   = useLocale()
   const router   = useRouter()
   const pathname = usePathname()
 
@@ -143,6 +145,11 @@ export default function Nav({ isReady }: NavProps) {
   const handleNavClick = useCallback((href: string) => {
     setMenuOpen(false)
     playClick()
+    // Page links (e.g. /fr/cv) navigate; section anchors scroll.
+    if (href.startsWith('/')) {
+      router.push(href)
+      return
+    }
     const sectionId = href.replace('#', '')
     setActiveSection(sectionId)
 
@@ -165,7 +172,7 @@ export default function Nav({ isReady }: NavProps) {
     } else {
       doScroll()
     }
-  }, [setActiveSection, playClick])
+  }, [setActiveSection, playClick, router])
 
   // ── Mobile menu toggle ──────────────────────────────────────────────────────
   const toggleMenu = useCallback(() => setMenuOpen(prev => !prev), [])
@@ -181,7 +188,7 @@ export default function Nav({ isReady }: NavProps) {
 
   // ── Command palette items ───────────────────────────────────────────────────
   const paletteItems: PaletteItem[] = [
-    ...NAV_ITEMS.map(({ label, href }) => ({
+    ...NAV_ITEMS.filter(({ href }) => href.startsWith('#')).map(({ label, href }) => ({
       id:     `nav-${href}`,
       type:   'nav' as const,
       icon:   '→',

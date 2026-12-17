@@ -1858,3 +1858,13 @@ body.is-loading {
     display: none !important;
   }
 }
+
+/* Home-page terminal teaser: each new output fades in */
+@keyframes cv-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cv-fade-in { animation: cv-fade-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .cv-fade-in { animation: none; }
+}

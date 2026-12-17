@@ -28,6 +28,7 @@ import { bootLines, filterSections, panelSections, type PanelSection } from '@/l
 import { parse } from '@/lib/terminal/parse'
 import { STRINGS } from '@/lib/terminal/strings'
 import type { Block, Context, Tone } from '@/lib/terminal/types'
+import BlockView from './BlockView'
 
 const TUTORIAL_KEY = 'cv-terminal-tutorial-done'
 const PANEL_KEY = 'cv-terminal-panel-hidden'
@@ -55,13 +56,6 @@ interface Typing {
   fromTutorial: boolean
 }
 
-const TONE: Record<Tone, string> = {
-  default: 'text-foreground/90',
-  muted: 'text-muted',
-  accent: 'text-[#4ade80]',
-  error: 'text-[#f87171]',
-  success: 'text-[#4ade80]',
-}
 
 function textBlocks(lines: string[], first: Tone, rest: Tone): Block[] {
   return lines.map((text, i) => ({ kind: 'text' as const, text, tone: i === 0 ? first : rest }))
@@ -340,7 +334,10 @@ export default function Terminal({ initialLocale }: { initialLocale: Locale }) {
   }
 
   return (
-    <main className="h-dvh bg-bg text-foreground px-3 md:px-8 py-4 md:py-6 flex flex-col">
+    <main
+      className="h-dvh bg-bg text-foreground px-3 md:px-8 py-4 md:py-6 flex flex-col"
+      style={{ '--term-accent': '#4ade80' } as React.CSSProperties}
+    >
       {/* Top bar */}
       <div className="max-w-7xl w-full mx-auto mb-3 md:mb-4 flex items-center justify-between gap-3 shrink-0 font-mono text-xs uppercase tracking-widest">
         <Link href={`/${locale}`} className="whitespace-nowrap text-muted hover:text-accent-light transition-colors">
@@ -595,76 +592,4 @@ function CommandPanel({
       </nav>
     </>
   )
-}
-
-function BlockView({ block, onRun }: { block: Block; onRun: (line: string) => void }) {
-  switch (block.kind) {
-    case 'text':
-      return <p className={`whitespace-pre-wrap ${TONE[block.tone ?? 'default']}`}>{block.text}</p>
-    case 'heading':
-      return (
-        <p className="mt-3 mb-1 font-semibold text-[#4ade80]">
-          {'> '}
-          {block.text}
-        </p>
-      )
-    case 'list':
-      return (
-        <ul className="my-1 space-y-1">
-          {block.items.map((item, i) => (
-            <li key={i} className="flex gap-2 text-foreground/90">
-              <span className="text-[#4ade80]" aria-hidden>
-                •
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    case 'kv':
-      return (
-        <dl className="my-1 grid grid-cols-[minmax(7rem,max-content)_1fr] gap-x-4 gap-y-0.5">
-          {block.rows.map((row, i) => (
-            <div key={i} className="contents">
-              <dt className="text-muted">{row.key}</dt>
-              <dd className="text-foreground/90 min-w-0 break-words">
-                {row.href ? (
-                  <a
-                    href={row.href}
-                    target={row.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener noreferrer"
-                    className="underline decoration-[#4ade80]/40 hover:text-[#4ade80]"
-                  >
-                    {row.value}
-                  </a>
-                ) : (
-                  row.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )
-    case 'commands':
-      return (
-        <ul className="my-1 space-y-0.5">
-          {block.items.map((item) => (
-            <li key={item.command} className="flex flex-wrap gap-x-3">
-              <button type="button" onClick={() => onRun(item.command)} className="text-[#4ade80] hover:underline text-left">
-                {item.command}
-              </button>
-              {item.description && <span className="text-muted">{item.description}</span>}
-            </li>
-          ))}
-        </ul>
-      )
-    case 'link':
-      return (
-        <a href={block.href} className="underline hover:text-[#4ade80]">
-          {block.label}
-        </a>
-      )
-    case 'ascii':
-      return <pre className="my-2 text-[#4ade80] leading-snug overflow-x-auto">{block.text}</pre>
-  }
 }

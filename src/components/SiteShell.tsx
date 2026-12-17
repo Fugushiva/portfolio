@@ -28,6 +28,7 @@ import Preloader from '@/components/Preloader'
 import Nav from '@/components/Nav'
 import Hero from '@/components/HeroSimple'
 import About from '@/components/About'
+import CvTeaser from '@/components/CvTeaser'
 import Stack from '@/components/Stack'
 import Work from '@/components/Work'
 import Process from '@/components/Process'
@@ -84,6 +85,7 @@ export default function SiteShell() {
 
       <main>
         <Hero    isReady={siteReady} />
+        <CvTeaser />
         <About />
         <Stack />
         <Work />
