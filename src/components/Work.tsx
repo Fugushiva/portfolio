@@ -5,8 +5,15 @@ import dynamic from 'next/dynamic'
 import { m, AnimatePresence, useInView } from 'framer-motion'
 import { useGSAPReveal } from '@/hooks/useGSAPReveal'
 import { useCountUp } from '@/hooks/useCountUp'
-import { useTranslations } from 'next-intl'
-import { PROJECT_META } from '@/components/work-data'
+import { useLocale, useTranslations } from 'next-intl'
+import {
+  PROJECTS,
+  getProjectCopy,
+  hexToRgb,
+  projectNumber,
+  type Project,
+  type ProjectCopy,
+} from '@/content/projects'
 
 // Heavy sub-components — only load when a project's "Assets" or "Source"
 // tab is actually opened. Each gets its own JS chunk.
@@ -141,24 +148,11 @@ const TAB_LABELS: Record<PanelTab, string> = {
   code: 'Source',
 }
 
-// Per-project intros for the Assets and Source tabs.
-// Keyed by ProjectMeta.index ('01', '02', ...). Fallbacks exist in the render.
-const WORKFLOW_GALLERY_INTRO: Record<string, string> = {
-  '00': 'Real screenshots from the production n8n instance — a daily pipeline turning 19 podcast RSS feeds into French Obsidian notes, fully unattended. Click any image to open the full-resolution lightbox.',
-  '02': 'Real screenshots from the production n8n instance — two workflows, one Google Sheets registry, zero redeploy to add a new lead magnet. Click any image to open the full-resolution lightbox.',
-  '03': 'Real screenshots from the production n8n instance — 9 stages, 21 LLM nodes. Click any image to open the full-resolution lightbox.',
-}
-
-const CODE_TAB_INTRO: Record<string, string> = {
-  '00': 'Three real Code nodes from the pipeline: the RSS episode filter (24h window + duration guard), the Groq retry handler (rate-limit backoff + oversize skip), and the Obsidian note renderer. Credentials and instance IDs redacted.',
-  '02': 'Three sanitized excerpts from the production workflows: the event router that disambiguates comments from DMs, the dedupe + keyword-match core, and the DM-distributor sub-workflow. All webhook IDs, document IDs and credentials redacted.',
-  '03': 'Two real artifacts from the pipeline: the generation contract injected into every LLM call, and the deterministic sanitizer that runs post-generation before LinkedIn delivery.',
-}
-
 // ─── Single project card ──────────────────────────────────────────────────────
 
 function ProjectCard({
-  meta,
+  entry,
+  number,
   project,
   stackLabel,
   architectureLabel,
@@ -167,17 +161,9 @@ function ProjectCard({
   onToggle,
   index,
 }: {
-  meta: (typeof PROJECT_META)[number]
-  project: {
-    title: string
-    category: string
-    year: string
-    client: string
-    headline: string
-    description: string
-    architecture: string
-    metrics: { value: string; label: string }[]
-  }
+  entry: Project
+  number: string
+  project: ProjectCopy
   stackLabel: string
   architectureLabel: string
   metricsLabel: string
@@ -185,8 +171,16 @@ function ProjectCard({
   onToggle: () => void
   index: number
 }) {
-  const { accent, accentRgb, stack, category_icon, hasGallery, galleryType } = meta
-  const hasCode = (meta.codeFiles?.length ?? 0) > 0
+  const { accent, stack, icon: category_icon, gallery } = entry
+  const accentRgb = hexToRgb(accent)
+  const galleryType = gallery.type
+  const hasGallery = gallery.type !== 'none'
+  const images = gallery.type === 'workflow' ? gallery.images : undefined
+  const codeFiles = gallery.type === 'workflow' ? gallery.codeFiles : undefined
+  const contentPieces = gallery.type === 'content' ? gallery.pieces : undefined
+  const galleryIntro = gallery.type === 'workflow' ? gallery.intro : undefined
+  const codeIntro = gallery.type === 'workflow' ? gallery.codeIntro : undefined
+  const hasCode = (codeFiles?.length ?? 0) > 0
 
   // Determine available tabs
   const availableTabs: PanelTab[] = ['overview']
@@ -226,7 +220,7 @@ function ProjectCard({
         <div className="flex items-start md:items-center gap-4 md:gap-8">
           {/* Index */}
           <span className="font-mono text-xs text-muted shrink-0 pt-[2px] md:pt-0 select-none tabular-nums">
-            {meta.index}
+            {number}
           </span>
 
           {/* Title block */}
@@ -458,7 +452,7 @@ function ProjectCard({
                 )}
 
                 {/* ── Assets tab — workflow gallery ── */}
-                {activeTab === 'assets' && galleryType === 'workflow' && meta.images && (
+                {activeTab === 'assets' && galleryType === 'workflow' && images && (
                   <m.div
                     key="assets-workflow"
                     initial={{ opacity: 0, y: 12 }}
@@ -467,10 +461,10 @@ function ProjectCard({
                     transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
                   >
                     <p className="text-muted/70 text-sm mb-6 leading-relaxed max-w-2xl">
-                      {WORKFLOW_GALLERY_INTRO[meta.index] ?? 'Real screenshots from the production n8n instance. Click any image to open the full-resolution lightbox.'}
+                      {galleryIntro ?? 'Real screenshots from the production n8n instance. Click any image to open the full-resolution lightbox.'}
                     </p>
                     <WorkflowGallery
-                      images={meta.images}
+                      images={images}
                       accent={accent}
                       accentRgb={accentRgb}
                     />
@@ -478,7 +472,7 @@ function ProjectCard({
                 )}
 
                 {/* ── Assets tab — content grid ── */}
-                {activeTab === 'assets' && galleryType === 'content' && meta.contentPieces && (
+                {activeTab === 'assets' && galleryType === 'content' && contentPieces && (
                   <m.div
                     key="assets-content"
                     initial={{ opacity: 0, y: 12 }}
@@ -490,7 +484,7 @@ function ProjectCard({
                       A sample of the weekly output — ads, carousels, Stories, Threads posts — all platform-native. Never copy-paste between channels.
                     </p>
                     <ContentGrid
-                      pieces={meta.contentPieces}
+                      pieces={contentPieces}
                       accent={accent}
                       accentRgb={accentRgb}
                     />
@@ -498,7 +492,7 @@ function ProjectCard({
                 )}
 
                 {/* ── Code / Source tab ── */}
-                {activeTab === 'code' && meta.codeFiles && (
+                {activeTab === 'code' && codeFiles && (
                   <m.div
                     key="code"
                     initial={{ opacity: 0, y: 12 }}
@@ -508,10 +502,10 @@ function ProjectCard({
                     className="space-y-4"
                   >
                     <p className="text-muted/70 text-sm mb-6 leading-relaxed max-w-2xl">
-                      {CODE_TAB_INTRO[meta.index] ?? 'Real artifacts from the pipeline. Sensitive identifiers redacted.'}
+                      {codeIntro ?? 'Real artifacts from the pipeline. Sensitive identifiers redacted.'}
                     </p>
                     <CodeViewer
-                      files={meta.codeFiles}
+                      files={codeFiles}
                       accent={accent}
                       accentRgb={accentRgb}
                       maxLines={32}
@@ -531,16 +525,7 @@ function ProjectCard({
 
 export default function Work() {
   const t = useTranslations('work')
-  const projects = t.raw('projects') as Array<{
-    title: string
-    category: string
-    year: string
-    client: string
-    headline: string
-    description: string
-    architecture: string
-    metrics: { value: string; label: string }[]
-  }>
+  const locale = useLocale()
 
   const containerRef = useRef<HTMLElement>(null)
   const [openIndex, setOpenIndex] = useState<number | null>(0)
@@ -573,11 +558,12 @@ export default function Work() {
 
       {/* Projects list */}
       <div className="max-w-[1600px]">
-        {projects.map((project, i) => (
+        {PROJECTS.map((entry, i) => (
           <ProjectCard
-            key={PROJECT_META[i].index}
-            meta={PROJECT_META[i]}
-            project={project}
+            key={entry.slug}
+            entry={entry}
+            number={projectNumber(i)}
+            project={getProjectCopy(entry, locale)}
             stackLabel={t('stackLabel')}
             architectureLabel={t('architectureLabel')}
             metricsLabel={t('metricsLabel')}
