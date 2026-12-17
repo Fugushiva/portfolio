@@ -48,8 +48,11 @@ describe('commands', () => {
     expect(out).not.toContain('"command":"sudo"')
   })
 
-  it('whoami shows the title decided in D1', () => {
-    expect(text(run('whoami', ctx()).blocks)).toContain('Forward Deployed AI Engineer')
+  it('whoami shows the descriptive title, and Forward Deployed only as the role sought', () => {
+    const out = text(run('whoami', ctx()).blocks)
+    expect(out).toContain('Développeur IA appliquée')
+    expect(out).toContain('Je cherche un poste de Forward Deployed')
+    expect(text(run('whoami', ctx({ locale: 'en' })).blocks)).toContain('Applied AI Developer')
   })
 
   it('runs every command without throwing, in fr and en', () => {

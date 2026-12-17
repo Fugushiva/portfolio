@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Jérôme Delodder — Forward Deployed AI Engineer'
+export const alt = 'Jérôme Delodder — Applied AI Developer — agents & automation'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -90,7 +90,7 @@ export default function Image() {
             marginBottom: '40px',
           }}
         >
-          Forward Deployed AI Engineer · AI agents · n8n · Next.js
+          Applied AI Developer · AI agents · n8n · Next.js
         </div>
 
         {/* Tags */}

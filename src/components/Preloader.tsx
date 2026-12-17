@@ -163,7 +163,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
           >
-            Forward Deployed AI Engineer
+            Développeur IA appliquée
           </m.p>
 
           {/* Bottom: progress bar + counter */}

@@ -388,7 +388,7 @@ export default function Terminal({ initialLocale }: { initialLocale: Locale }) {
             <span className="w-3 h-3 rounded-full bg-[#ff5f57]" aria-hidden />
             <span className="w-3 h-3 rounded-full bg-[#febc2e]" aria-hidden />
             <span className="w-3 h-3 rounded-full bg-[#28c840]" aria-hidden />
-            <h1 className="ml-3 font-mono text-xs text-muted truncate">jerome@cv — {PROFILE.title}</h1>
+            <h1 className="ml-3 font-mono text-xs text-muted truncate">jerome@cv — {PROFILE.title[locale]}</h1>
           </div>
 
           <div

@@ -35,10 +35,10 @@ export default function JsonLd({ locale }: JsonLdProps) {
       width: 1200,
       height: 630,
     },
-    jobTitle: PROFILE.title,
+    jobTitle: PROFILE.title[isFr ? 'fr' : 'en'],
     description: isFr
-      ? 'Forward Deployed AI Engineer à Bruxelles : agents IA (Claude, MCP), automatisation n8n et applications Next.js, construits sur le terrain avec les équipes qui les utilisent.'
-      : 'Forward Deployed AI Engineer in Brussels: AI agents (Claude, MCP), n8n automation and Next.js applications, built in the field with the teams who use them.',
+      ? 'Développeur IA appliquée à Bruxelles : agents IA (Claude, MCP), automatisation n8n et applications Next.js, construits sur le terrain avec les équipes qui les utilisent.'
+      : 'Applied AI developer in Brussels: AI agents (Claude, MCP), n8n automation and Next.js applications, built in the field with the teams who use them.',
     knowsAbout: [
       'AI Agents',
       'Model Context Protocol (MCP)',
@@ -69,8 +69,8 @@ export default function JsonLd({ locale }: JsonLdProps) {
     url: BASE_URL,
     name: PROFILE.name,
     description: isFr
-      ? `Portfolio de ${PROFILE.name} — ${PROFILE.title}`
-      : `Portfolio of ${PROFILE.name} — ${PROFILE.title}`,
+      ? `Portfolio de ${PROFILE.name} — ${PROFILE.title.fr}`
+      : `Portfolio of ${PROFILE.name} — ${PROFILE.title.en}`,
     inLanguage: isFr ? 'fr-BE' : 'en',
     author: { '@id': `${BASE_URL}/#person` },
     publisher: { '@id': `${BASE_URL}/#person` },
@@ -94,15 +94,15 @@ export default function JsonLd({ locale }: JsonLdProps) {
         name: 'Jérôme Delodder est-il disponible ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Oui : pour un poste à Bruxelles et pour des missions freelance, sur place en Belgique ou en remote.',
+          text: 'Oui : il cherche un poste de Forward Deployed / AI Engineer à Bruxelles, et accepte des missions freelance, sur place en Belgique ou en remote.',
         },
       },
       {
         '@type': 'Question',
-        name: "Qu'est-ce qu'un Forward Deployed AI Engineer ?",
+        name: "Que veut dire « développeur IA appliquée » ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Un ingénieur IA qui travaille au plus près des utilisateurs : il repère où le travail bloque, construit l'outil (agents, automatisations, application) et vérifie qu'il est vraiment utilisé. Exemple : un CRM de vente avec 7 agents Claude, utilisé chaque jour dans une agence de visas à Bangkok.",
+          text: "Il construit des applications qui utilisent des modèles d'IA existants (comme Claude) pour des besoins concrets : agents, automatisations, outils internes, au plus près des utilisateurs. Il n'entraîne pas de modèles. Exemple : un CRM de vente avec 7 agents Claude, utilisé chaque jour dans une agence de visas à Bangkok.",
         },
       },
       {
@@ -134,15 +134,15 @@ export default function JsonLd({ locale }: JsonLdProps) {
         name: 'Is Jérôme Delodder available?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes: for a job in Brussels and for freelance missions, on site in Belgium or remotely.',
+          text: 'Yes: he is looking for a Forward Deployed / AI Engineer job in Brussels, and takes freelance missions, on site in Belgium or remotely.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What is a Forward Deployed AI Engineer?',
+        name: 'What does "applied AI developer" mean?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'An AI engineer who works next to the users: finds where the work stalls, builds the tool (agents, automations, app) and checks it is actually used. Example: a sales CRM with 7 Claude agents, used every day in a visa agency in Bangkok.',
+          text: 'He builds applications on top of existing AI models (such as Claude) for concrete needs: agents, automations, internal tools, close to the users. He does not train models. Example: a sales CRM with 7 Claude agents, used every day in a visa agency in Bangkok.',
         },
       },
       {

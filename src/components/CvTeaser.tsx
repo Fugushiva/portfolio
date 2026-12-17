@@ -154,7 +154,7 @@ export default function CvTeaser() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" aria-hidden />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" aria-hidden />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" aria-hidden />
-                <span className="ml-3 font-mono text-[11px] text-muted truncate">jerome@cv — {PROFILE.title}</span>
+                <span className="ml-3 font-mono text-[11px] text-muted truncate">jerome@cv — {PROFILE.title[locale]}</span>
                 <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-accent-light">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-light animate-pulse" aria-hidden />
                   {t('live')}

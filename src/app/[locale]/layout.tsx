@@ -40,10 +40,12 @@ export async function generateMetadata({
 
   const isFr = locale === 'fr'
 
-  // Keyword sets for the Forward Deployed AI Engineer positioning (roadmap v2,
+  // Keyword sets for the applied-AI developer positioning (title changed on
+  // 2026-12-17; Forward Deployed / AI Engineer kept as the roles sought) (roadmap v2,
   // D1/D2: a job in Brussels and freelance missions).
   const keywordsFr = [
-    'forward deployed AI engineer',
+    'développeur IA appliquée',
+    'forward deployed engineer',
     'AI engineer Bruxelles',
     'développeur IA Bruxelles',
     'agents IA en entreprise',
@@ -58,7 +60,8 @@ export async function generateMetadata({
   ]
 
   const keywordsEn = [
-    'forward deployed AI engineer',
+    'applied AI developer',
+    'forward deployed engineer',
     'AI engineer Brussels',
     'AI agents developer',
     'Claude MCP developer',
@@ -110,7 +113,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: 'Jérôme Delodder — Forward Deployed AI Engineer',
+          alt: 'Jérôme Delodder — Applied AI Developer — agents & automation',
           type: 'image/png',
         },
       ],
@@ -126,7 +129,7 @@ export async function generateMetadata({
       images: [
         {
           url: `${BASE_URL}/opengraph-image`,
-          alt: 'Jérôme Delodder — Forward Deployed AI Engineer',
+          alt: 'Jérôme Delodder — Applied AI Developer — agents & automation',
         },
       ],
     },

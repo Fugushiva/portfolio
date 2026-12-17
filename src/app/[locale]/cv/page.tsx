@@ -6,12 +6,12 @@ const BASE_URL = 'https://jeromedelodder.com'
 
 const META = {
   fr: {
-    title: 'CV interactif — Jérôme Delodder, Forward Deployed AI Engineer',
+    title: 'CV interactif — Jérôme Delodder, développeur IA appliquée',
     description:
       'Explorez mon parcours et mes projets en ligne de commande : whoami, projects, experience, contact. Visite guidée incluse.',
   },
   en: {
-    title: 'Interactive CV — Jérôme Delodder, Forward Deployed AI Engineer',
+    title: 'Interactive CV — Jérôme Delodder, applied AI developer',
     description:
       'Explore my career and projects from a command line: whoami, projects, experience, contact. Guided tour included.',
   },

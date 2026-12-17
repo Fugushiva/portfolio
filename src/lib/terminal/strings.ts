@@ -96,7 +96,7 @@ export interface Strings {
 
 const fr: Strings = {
   welcome: [
-    'Jérôme Delodder — Forward Deployed AI Engineer',
+    'Jérôme Delodder — Développeur IA appliquée — agents & automatisation',
     'Bienvenue dans mon CV interactif. Tapez une commande, ou cliquez sur une suggestion.',
     'Commencez par « help » pour voir toutes les commandes, ou « tuto » pour une visite guidée.',
   ],
@@ -255,7 +255,7 @@ const fr: Strings = {
 
 const en: Strings = {
   welcome: [
-    'Jérôme Delodder — Forward Deployed AI Engineer',
+    'Jérôme Delodder — Applied AI Developer — agents & automation',
     'Welcome to my interactive CV. Type a command, or click a suggestion.',
     'Start with "help" to see every command, or "tuto" for a guided tour.',
   ],

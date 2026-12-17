@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Jérôme Delodder — Forward Deployed AI Engineer, Brussels",
+    "title": "Jérôme Delodder — Applied AI Developer, Brussels",
     "description": "AI agents (Claude, MCP), n8n automation and Next.js apps, built in the field with the teams who use them. Available in Brussels and as a freelancer.",
     "ogLocale": "en_US"
   },
@@ -17,7 +17,7 @@
   },
   "hero": {
     "availability": "Available — Brussels · remote · freelance",
-    "tagline": "Forward Deployed AI Engineer · AI agents · Automation.",
+    "tagline": "Applied AI Developer · AI agents · Automation.",
     "buildPrefix": "I build",
     "words": ["fast.", "right.", "all in."],
     "cta_work": "See projects",
@@ -38,7 +38,7 @@
   "about": {
     "section": "01 — About",
     "headline": "I turn complex ideas into products that actually ship.",
-    "p1": "Forward Deployed AI Engineer: I sit with teams, find where the work stalls and build the tool that unblocks it — AI agents, automations, apps. I use Claude as a permanent co-pilot, which lets me deliver in days what normally takes weeks.",
+    "p1": "Applied AI developer: I sit with teams, find where the work stalls and build the tool that unblocks it — AI agents, automations, apps. I use Claude as a permanent co-pilot, which lets me deliver in days what normally takes weeks.",
     "p2": "My playground: n8n workflows, Next.js apps, internal SaaS tools, and prompt systems that replace 10 emails with a single API call.",
     "cta": "Let's talk about your project",
     "stats": [

@@ -155,7 +155,7 @@ export const COMMANDS: Command[] = [
       return {
         blocks: [
           { kind: 'heading', text: p.name },
-          { kind: 'text', text: p.title, tone: 'accent' },
+          { kind: 'text', text: p.title[ctx.locale], tone: 'accent' },
           {
             kind: 'kv',
             rows: [
@@ -253,7 +253,7 @@ export const COMMANDS: Command[] = [
       const info = [
         `jerome@delodder`,
         '───────────────',
-        `${p.title}`,
+        `${p.title[ctx.locale]}`,
         `${s.labels.location} : ${p.location[ctx.locale]}`,
         `Projects : ${ctx.projects.length}`,
         `Stack : TypeScript · Next.js · Python · n8n · MCP`,

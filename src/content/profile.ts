@@ -48,7 +48,8 @@ export interface SkillGroup {
 
 export interface Profile {
   name: string
-  title: string
+  /** Descriptive title (not a job title never held — Jérôme, 2026-12-17). */
+  title: L<string>
   location: L<string>
   availability: L<string>
   email: string
@@ -66,11 +67,11 @@ export interface Profile {
 
 export const PROFILE: Profile = {
   name: 'Jérôme Delodder',
-  title: 'Forward Deployed AI Engineer',
+  title: { fr: 'Développeur IA appliquée — agents & automatisation', en: 'Applied AI Developer — agents & automation' },
   location: { fr: 'Bruxelles, Belgique', en: 'Brussels, Belgium' },
   availability: {
-    fr: 'Disponible : emploi à Bruxelles · missions freelance · remote',
-    en: 'Available: job in Brussels · freelance missions · remote',
+    fr: 'Je cherche un poste de Forward Deployed / AI Engineer à Bruxelles, ou des missions freelance · remote possible',
+    en: 'Looking for a Forward Deployed / AI Engineer job in Brussels, or freelance missions · remote possible',
   },
   email: 'jerome@delodder.dev',
   links: {
