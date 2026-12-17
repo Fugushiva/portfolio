@@ -29,7 +29,8 @@
 
 import { useEffect, useRef } from 'react'
 import { m } from 'framer-motion'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import Link from 'next/link'
 import { ArrowDown, Mail } from 'lucide-react'
 import { getLenis } from '@/hooks/useLenis'
 
@@ -103,6 +104,7 @@ const itemVariants = {
 
 export default function HeroSimple({ isReady }: HeroSimpleProps) {
   const t     = useTranslations('hero')
+  const locale = useLocale()
   const words = t.raw('words') as string[]
 
   const wordRef    = useRef<HTMLSpanElement>(null)
@@ -341,6 +343,18 @@ export default function HeroSimple({ isReady }: HeroSimpleProps) {
               />
             </svg>
           </button>
+
+          {/* Interactive terminal CV (/cv) */}
+          <Link
+            href={`/${locale}/cv`}
+            data-magnetic
+            data-cursor="link"
+            className="magnetic-wrap group relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground transition-colors duration-300 hover:text-[#4ade80]"
+          >
+            <span className="absolute -inset-3 rounded-full border border-border/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <span aria-hidden="true" className="text-[#4ade80]">&gt;_</span>
+            {t('cta_cv')}
+          </Link>
         </m.div>
 
         {/* Social icons */}

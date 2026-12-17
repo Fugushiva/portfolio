@@ -21,6 +21,8 @@
 // code-splits at the page level).
 
 import { useCallback, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useLocale } from 'next-intl'
 import Providers from '@/components/Providers'
 import Preloader from '@/components/Preloader'
 import Nav from '@/components/Nav'
@@ -43,6 +45,23 @@ export default function SiteShell() {
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  // The key left of "1" (` on QWERTY, ² on Belgian/French AZERTY — matched by
+  // its physical code) opens the interactive terminal CV, like a game console,
+  // unless the visitor is typing in a field.
+  const router = useRouter()
+  const locale = useLocale()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.code !== 'Backquote' && e.key !== '`') || e.ctrlKey || e.metaKey || e.altKey) return
+      const el = e.target as HTMLElement | null
+      if (el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))) return
+      e.preventDefault()
+      router.push(`/${locale}/cv`)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [router, locale])
 
   const handlePreloaderComplete = useCallback(() => {
     setSiteReady(true)
