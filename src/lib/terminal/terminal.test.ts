@@ -4,6 +4,7 @@ import { PROFILE } from '@/content/profile'
 import { COMMANDS, complete, findCommand, run, suggestionsAfter } from './commands'
 import { closest, parse, tokenize } from './parse'
 import { STRINGS } from './strings'
+import { TEASER_COMMANDS } from './teaser'
 import type { Block, Context } from './types'
 
 const ctx = (over: Partial<Context> = {}): Context => ({
@@ -124,7 +125,8 @@ describe('commands', () => {
     const edu = text(run('education', ctx()).blocks)
     expect(edu).toContain('Laravel')
     expect(edu).toContain('Tailwind')
-    expect(edu).toContain('240 périodes')
+    expect(edu).toContain('Sportfinder')
+    expect(edu).not.toMatch(/ECTS|périodes|periods/)
     expect(edu).not.toContain('React')
     expect(text(run('experience epfc', ctx()).blocks)).toContain('rattrapage')
     expect(text(run('project hermes', ctx()).blocks)).toContain('27')
@@ -210,6 +212,19 @@ describe('completion and suggestions', () => {
     for (const locale of ['fr', 'en'] as const) {
       for (const step of STRINGS[locale].tutorial.steps) {
         expect(text(run(step.command, ctx({ locale })).blocks)).not.toContain('"tone":"error"')
+      }
+    }
+  })
+})
+
+describe('home-page teaser', () => {
+  it('only plays commands that answer without error or side effect', () => {
+    for (const locale of ['fr', 'en'] as const) {
+      for (const c of TEASER_COMMANDS) {
+        const r = run(c, ctx({ locale }))
+        expect(r.effect, c).toBeUndefined()
+        expect(r.blocks.length, c).toBeGreaterThan(0)
+        expect(text(r.blocks), c).not.toContain('"tone":"error"')
       }
     }
   })
