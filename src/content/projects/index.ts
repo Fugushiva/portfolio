@@ -15,11 +15,24 @@ import salesmindOutreach from './salesmind-outreach'
 import brandIdentityOpal from './brand-identity-opal'
 import salesmindContentEngine from './salesmind-content-engine'
 import veilleHuggingface from './veille-huggingface'
+import instagramSavedTranscriber from './instagram-saved-transcriber'
+import financePerso from './finance-perso'
+import claudeTooling from './claude-tooling'
+import localCallAgent from './local-call-agent'
+import automationBusiness from './automation-business'
+import vaultMcpServer from './vault-mcp-server'
+import linkedinAutoPoster from './linkedin-auto-poster'
+import pegasus from './pegasus'
+import gameKnowledgeBase from './game-knowledge-base'
 
 export const PROJECTS: Project[] = [
   visaCrm,
   brainOffice3d,
   hermes,
+  claudeTooling,
+  localCallAgent,
+  instagramSavedTranscriber,
+  financePerso,
   veilleSpotify,
   jobnomad,
   instagramCommentToDm,
@@ -27,6 +40,12 @@ export const PROJECTS: Project[] = [
   brandIdentityOpal,
   salesmindContentEngine,
   veilleHuggingface,
+  // Lab: shown in the /cv terminal only (the Work section skips them).
+  automationBusiness,
+  vaultMcpServer,
+  linkedinAutoPoster,
+  pegasus,
+  gameKnowledgeBase,
 ]
 
 export function getProject(slug: string): Project | undefined {

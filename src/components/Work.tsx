@@ -558,7 +558,8 @@ export default function Work() {
 
       {/* Projects list */}
       <div className="max-w-[1600px]">
-        {PROJECTS.map((entry, i) => (
+        {/* Lab projects live in the /cv terminal (and the future Lab grid). */}
+        {PROJECTS.filter((p) => p.tier !== 'lab').map((entry, i) => (
           <ProjectCard
             key={entry.slug}
             entry={entry}

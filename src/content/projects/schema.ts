@@ -15,7 +15,8 @@ const copySchema = z.object({
   headline: text,
   description: text,
   architecture: text,
-  metrics: z.array(z.object({ value: text, label: text })).length(4),
+  // Exactly 4 for showcase/card projects (checked below); lab entries may have fewer.
+  metrics: z.array(z.object({ value: text, label: text })).min(1).max(4),
 })
 
 const imageSchema = z.object({
@@ -65,4 +66,13 @@ export const projectSchema = z.object({
   gallery: gallerySchema,
   links: z.object({ live: z.url().optional(), repo: z.url().optional() }).optional(),
   copy: z.object({ fr: copySchema, en: copySchema }),
+}).superRefine((p, ctx) => {
+  // The Work section lays metrics out as a 2×2 grid: cards need exactly 4.
+  if (p.tier !== 'lab') {
+    for (const locale of ['fr', 'en'] as const) {
+      if (p.copy[locale].metrics.length !== 4) {
+        ctx.addIssue({ code: 'custom', path: ['copy', locale, 'metrics'], message: 'showcase and card projects need exactly 4 metrics' })
+      }
+    }
+  }
 })
