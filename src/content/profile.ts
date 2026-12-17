@@ -36,6 +36,8 @@ export interface Education {
   end: string
   grade: L<string>
   note?: L<string>
+  /** Extra lines (courses, internship, final project). */
+  details?: L<string[]>
 }
 
 export interface SkillGroup {
@@ -187,22 +189,26 @@ export const PROFILE: Profile = {
       start: '2024-03',
       end: '2024-06',
       context: {
-        fr: "Stage de 4 mois dans une équipe produit de 4 développeurs, sur une application de mise en relation de sportifs.",
-        en: '4-month internship in a 4-developer product team, on a sports-matching web app.',
+        fr: "Stage de fin de formation EPFC (4 mois) dans une équipe produit de 4 développeurs, sur une application de mise en relation de sportifs.",
+        en: 'EPFC graduation internship (4 months) in a 4-developer product team, on a sports-matching web app.',
       },
       highlights: {
         fr: [
+          'Sujet de stage : les pages de publicité, pour que la plateforme puisse se mettre en avant, avec le suivi par Google Ads et Google Tag Manager.',
+          'Pages d’erreur 404 du site.',
           'Fonctionnalités livrées de bout en bout, du schéma de base de données à l’interface, au rythme des sprints de l’équipe.',
           'Environ 8 écrans et composants d’interface (Bootstrap) et 6 contrôleurs Symfony pour la mise en relation et les profils, relus et fusionnés par l’équipe.',
           '5 tables MySQL conçues et migrées (mise en relation, profils), avec index et clés étrangères adaptés aux requêtes.',
         ],
         en: [
+          'Internship topic: the advertising pages, so the platform could promote itself, with tracking through Google Ads and Google Tag Manager.',
+          'The site’s 404 error pages.',
           'Features shipped end to end, from database schema to UI, at the team’s sprint pace.',
           '~8 screens and UI components (Bootstrap) and 6 Symfony controllers for matching and profiles, reviewed and merged by the team.',
           '5 MySQL tables designed and migrated (matching, profiles), with indexes and foreign keys tuned to the queries.',
         ],
       },
-      stack: ['Symfony', 'PHP', 'Bootstrap', 'JavaScript', 'MySQL'],
+      stack: ['Symfony', 'PHP', 'Bootstrap', 'JavaScript', 'MySQL', 'Google Ads', 'Google Tag Manager'],
     },
     {
       id: 'epfc',
@@ -240,8 +246,26 @@ export const PROFILE: Profile = {
       end: '2024-11',
       grade: { fr: 'Grande distinction', en: 'Great Distinction' },
       note: {
-        fr: 'Travail de fin d’études : Sharetable, plateforme de mise en relation (React), défendu en novembre 2024.',
-        en: 'Final project: Sharetable, a connection platform (React), defended in November 2024.',
+        fr: 'Travail de fin d’études : Sharetable, plateforme de mise en relation (Laravel, Eloquent, Blade, Tailwind CSS, MySQL), défendu en novembre 2024.',
+        en: 'Final project: Sharetable, a connection platform (Laravel, Eloquent, Blade, Tailwind CSS, MySQL), defended in November 2024.',
+      },
+      details: {
+        fr: [
+          'Scripts clients : interfaces interactives en JavaScript (120 périodes).',
+          'Scripts serveurs : logique back-end en PHP, sessions, authentification (120 périodes).',
+          "Framework côté serveur : structurer une application web complète (80 périodes).",
+          'Bases de données SQL, intégration web, sites statiques et dynamiques, veille technologique (40 périodes).',
+          'Stage en entreprise de 240 périodes en 2e année, chez Sportfinder.',
+          '120 crédits ECTS.',
+        ],
+        en: [
+          'Client-side scripting: interactive interfaces in JavaScript (120 periods).',
+          'Server-side scripting: PHP back-end logic, sessions, authentication (120 periods).',
+          'Server-side framework: structuring a complete web application (80 periods).',
+          'SQL databases, web integration, static and dynamic sites, technology watch (40 periods).',
+          '240-period company internship in the second year, at Sportfinder.',
+          '120 ECTS credits.',
+        ],
       },
     },
     {
@@ -291,7 +315,7 @@ export const PROFILE: Profile = {
     {
       id: 'dev',
       label: { fr: 'Développement', en: 'Engineering' },
-      items: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Python', 'PHP', 'Symfony', 'Laravel', 'Bash', 'PostgreSQL', 'Supabase (RLS)', 'SQLite', 'MySQL', 'REST', 'Vitest', 'Three.js / React Three Fiber'],
+      items: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Python', 'PHP', 'Symfony', 'Laravel (Eloquent, Blade)', 'Tailwind CSS', 'Bootstrap', 'Bash', 'PostgreSQL', 'Supabase (RLS)', 'SQLite', 'MySQL', 'REST', 'Vitest', 'Three.js / React Three Fiber', 'Google Ads / Tag Manager'],
     },
     {
       id: 'automation',

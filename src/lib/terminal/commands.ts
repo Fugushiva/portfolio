@@ -211,7 +211,8 @@ export const COMMANDS: Command[] = [
           items: ctx.profile.education.map(
             (e) =>
               `${e.title[ctx.locale]} — ${e.school} · ${e.start.slice(0, 4)}–${e.end.slice(0, 4)} · ${e.grade[ctx.locale]}` +
-              (e.note ? `\n  ${e.note[ctx.locale]}` : ''),
+              (e.note ? `\n  ${e.note[ctx.locale]}` : '') +
+              (e.details ? e.details[ctx.locale].map((d) => `\n  · ${d}`).join('') : ''),
           ),
         },
       ],

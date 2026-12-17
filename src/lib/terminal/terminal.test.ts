@@ -119,6 +119,13 @@ describe('commands', () => {
   it('describes the latest facts given by Jérôme', () => {
     expect(text(run('experience coveeco', ctx()).blocks)).toContain('plongée')
     expect(text(run('experience sportfinder', ctx()).blocks)).toContain('Bootstrap')
+    expect(text(run('experience sportfinder', ctx()).blocks)).toContain('Google Tag Manager')
+    expect(text(run('experience sportfinder', ctx()).blocks)).toContain('404')
+    const edu = text(run('education', ctx()).blocks)
+    expect(edu).toContain('Laravel')
+    expect(edu).toContain('Tailwind')
+    expect(edu).toContain('240 périodes')
+    expect(edu).not.toContain('React')
     expect(text(run('experience epfc', ctx()).blocks)).toContain('rattrapage')
     expect(text(run('project hermes', ctx()).blocks)).toContain('27')
     expect(text(run('project jobnomad', ctx()).blocks)).not.toContain('jobnomad.app')
