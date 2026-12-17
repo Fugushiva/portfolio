@@ -6,16 +6,18 @@
  *  - WebSite
  *  - FAQPage (People Also Ask rich results)
  *  - BreadcrumbList
+ *
+ * Title, links and languages come from the profile (src/content/profile.ts),
+ * the same source as the /cv terminal, so they cannot drift apart.
  */
+
+import { PROFILE } from '@/content/profile'
 
 const BASE_URL = 'https://jeromedelodder.com'
 
 interface JsonLdProps {
   locale: 'fr' | 'en'
 }
-
-// Helpers to avoid TypeScript choking on curly apostrophes inside strings
-const d = "\u2019" // right single quotation mark (apostrophe typographique)
 
 export default function JsonLd({ locale }: JsonLdProps) {
   const isFr = locale === 'fr'
@@ -25,7 +27,7 @@ export default function JsonLd({ locale }: JsonLdProps) {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${BASE_URL}/#person`,
-    name: 'Jerome Delodder',
+    name: PROFILE.name,
     url: BASE_URL,
     image: {
       '@type': 'ImageObject',
@@ -33,41 +35,29 @@ export default function JsonLd({ locale }: JsonLdProps) {
       width: 1200,
       height: 630,
     },
-    jobTitle: isFr
-      ? 'Developpeur Fullstack & Prompt Engineer Freelance'
-      : 'Freelance Fullstack Developer & Prompt Engineer',
+    jobTitle: PROFILE.title,
     description: isFr
-      ? `Developpeur Fullstack freelance specialise en prompt engineering, automatisation n8n et applications Next.js. Disponible en remote pour des missions en Europe.`
-      : `Freelance Fullstack Developer specialized in prompt engineering, n8n automation, and Next.js applications. Available remotely for projects across Europe.`,
+      ? 'Forward Deployed AI Engineer à Bruxelles : agents IA (Claude, MCP), automatisation n8n et applications Next.js, construits sur le terrain avec les équipes qui les utilisent.'
+      : 'Forward Deployed AI Engineer in Brussels: AI agents (Claude, MCP), n8n automation and Next.js applications, built in the field with the teams who use them.',
     knowsAbout: [
+      'AI Agents',
+      'Model Context Protocol (MCP)',
+      'Claude',
+      'Retrieval-Augmented Generation (RAG)',
+      'LLM Orchestration',
       'Prompt Engineering',
+      'n8n Automation',
       'Next.js',
       'TypeScript',
-      'n8n Automation',
-      'AI Agents',
-      'Fullstack Development',
-      'React',
-      'Supabase',
       'PostgreSQL',
-      'SaaS Development',
-      'LLM Orchestration',
+      'Supabase',
     ],
-    knowsLanguage: [
-      { '@type': 'Language', name: 'French' },
-      { '@type': 'Language', name: 'English' },
-    ],
-    sameAs: [
-      'https://www.linkedin.com/in/jerome-delodder-a12b8a1b1',
-      'https://github.com/jerome-delodder',
-    ],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Freelance',
-    },
+    knowsLanguage: PROFILE.languages.map((l) => ({ '@type': 'Language', name: l.name.en })),
+    sameAs: [PROFILE.links.linkedin, PROFILE.links.github],
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'FR',
-      addressRegion: 'Europe',
+      addressLocality: 'Brussels',
+      addressCountry: 'BE',
     },
   }
 
@@ -77,11 +67,11 @@ export default function JsonLd({ locale }: JsonLdProps) {
     '@type': 'WebSite',
     '@id': `${BASE_URL}/#website`,
     url: BASE_URL,
-    name: 'Jerome Delodder',
+    name: PROFILE.name,
     description: isFr
-      ? `Portfolio de Jerome Delodder -- Developpeur Fullstack Freelance & Prompt Engineer`
-      : `Portfolio of Jerome Delodder -- Freelance Fullstack Developer & Prompt Engineer`,
-    inLanguage: isFr ? 'fr-FR' : 'en-US',
+      ? `Portfolio de ${PROFILE.name} — ${PROFILE.title}`
+      : `Portfolio of ${PROFILE.name} — ${PROFILE.title}`,
+    inLanguage: isFr ? 'fr-BE' : 'en',
     author: { '@id': `${BASE_URL}/#person` },
     publisher: { '@id': `${BASE_URL}/#person` },
   }
@@ -93,34 +83,34 @@ export default function JsonLd({ locale }: JsonLdProps) {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Quels services propose Jerome Delodder en freelance ?',
+        name: 'Que propose Jérôme Delodder ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Jerome Delodder propose des services de developpement fullstack (Next.js, React, TypeScript, Supabase), de prompt engineering et conception d${d}agents IA, et d${d}automatisation de workflows via n8n. Disponible en remote pour des missions en Europe.`,
+          text: "Des agents IA en production (Claude, serveurs MCP) avec garde-fous et validation humaine, de l'automatisation n8n (leads, e-mails, veille, rapports), des applications web avec IA (Next.js, PostgreSQL), et le déploiement sur le terrain avec la formation des équipes.",
         },
       },
       {
         '@type': 'Question',
-        name: 'Jerome Delodder est-il disponible pour des missions freelance ?',
+        name: 'Jérôme Delodder est-il disponible ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Oui, Jerome Delodder est disponible pour des missions freelance en remote. Il accepte des projets de developpement web, d${d}automatisation IA et de prompt engineering pour des clients en France et en Europe.`,
+          text: 'Oui : pour un poste à Bruxelles et pour des missions freelance, sur place en Belgique ou en remote.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Quelle est la specialite de Jerome Delodder en tant que developpeur ?',
+        name: "Qu'est-ce qu'un Forward Deployed AI Engineer ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Jerome Delodder est specialise en prompt engineering, LLM orchestration, automatisation n8n et developpement d${d}applications SaaS avec Next.js 15, React 19 et TypeScript. Il livre des projets jusqu${d}a 10x plus vite grace a Claude.`,
+          text: "Un ingénieur IA qui travaille au plus près des utilisateurs : il repère où le travail bloque, construit l'outil (agents, automatisations, application) et vérifie qu'il est vraiment utilisé. Exemple : un CRM de vente avec 7 agents Claude, utilisé chaque jour dans une agence de visas à Bangkok.",
         },
       },
       {
         '@type': 'Question',
-        name: 'Comment contacter Jerome Delodder pour un projet ?',
+        name: 'Comment contacter Jérôme Delodder ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Contactez Jerome Delodder via le formulaire sur son portfolio ou par email. Il repond sous 24h et est disponible en remote sur toute l${d}Europe.`,
+          text: 'Par le formulaire du portfolio, par e-mail, ou en tapant « contact » dans son CV interactif (jeromedelodder.com/fr/cv).',
         },
       },
     ],
@@ -133,34 +123,34 @@ export default function JsonLd({ locale }: JsonLdProps) {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What freelance services does Jerome Delodder offer?',
+        name: 'What does Jérôme Delodder offer?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Jerome Delodder offers fullstack development (Next.js, React, TypeScript, Supabase), prompt engineering and AI agent design, and workflow automation via n8n. Available remotely for projects across Europe.',
+          text: 'AI agents in production (Claude, MCP servers) with guardrails and human approval, n8n automation (leads, emails, monitoring, reports), AI-powered web apps (Next.js, PostgreSQL), and field deployment with team training.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is Jerome Delodder available for freelance projects?',
+        name: 'Is Jérôme Delodder available?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, Jerome Delodder is available for remote freelance missions. He accepts web development, AI automation, and prompt engineering projects for clients in France and across Europe.',
+          text: 'Yes: for a job in Brussels and for freelance missions, on site in Belgium or remotely.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What is Jerome Delodder\'s developer specialty?',
+        name: 'What is a Forward Deployed AI Engineer?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Jerome Delodder specializes in prompt engineering, LLM orchestration, n8n automation, and SaaS development with Next.js 15, React 19, and TypeScript. He uses Claude as a permanent co-pilot to deliver projects up to 10x faster.',
+          text: 'An AI engineer who works next to the users: finds where the work stalls, builds the tool (agents, automations, app) and checks it is actually used. Example: a sales CRM with 7 Claude agents, used every day in a visa agency in Bangkok.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How can I contact Jerome Delodder for a project?',
+        name: 'How can I contact Jérôme Delodder?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Contact Jerome Delodder via the contact form on his portfolio or by email. He typically responds within 24 hours and is open to remote missions across Europe.',
+          text: 'Through the contact form on the portfolio, by email, or by typing "contact" in his interactive CV (jeromedelodder.com/en/cv).',
         },
       },
     ],
@@ -184,22 +174,10 @@ export default function JsonLd({ locale }: JsonLdProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     </>
   )
 }

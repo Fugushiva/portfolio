@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Jerome Delodder — Freelance Fullstack Developer & Prompt Engineer'
+export const alt = 'Jérôme Delodder — Forward Deployed AI Engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -90,7 +90,7 @@ export default function Image() {
             marginBottom: '40px',
           }}
         >
-          Freelance Fullstack Developer · Prompt Engineer · n8n Automation
+          Forward Deployed AI Engineer · AI agents · n8n · Next.js
         </div>
 
         {/* Tags */}
@@ -100,7 +100,7 @@ export default function Image() {
             gap: '12px',
           }}
         >
-          {['Next.js', 'TypeScript', 'AI Agents', 'Remote · Europe'].map((tag) => (
+          {['Claude · MCP', 'AI Agents', 'n8n', 'Next.js', 'Brussels · Remote'].map((tag) => (
             <div
               key={tag}
               style={{

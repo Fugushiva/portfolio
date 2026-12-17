@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Jérôme Delodder — Freelance Fullstack Developer & Prompt Engineer",
-    "description": "Freelance Fullstack Developer available remotely across Europe. Specialized in Next.js, n8n automation & prompt engineering. Deliver 10× faster with AI. Open to work.",
+    "title": "Jérôme Delodder — Forward Deployed AI Engineer, Brussels",
+    "description": "AI agents (Claude, MCP), n8n automation and Next.js apps, built in the field with the teams who use them. Available in Brussels and as a freelancer.",
     "ogLocale": "en_US"
   },
   "nav": {
@@ -16,8 +16,8 @@
     "menuClose": "Close menu"
   },
   "hero": {
-    "availability": "Available for work — Remote & Freelance",
-    "tagline": "Prompt Engineer · Fullstack Developer · Automation.",
+    "availability": "Available — Brussels · remote · freelance",
+    "tagline": "Forward Deployed AI Engineer · AI agents · Automation.",
     "buildPrefix": "I build",
     "words": ["fast.", "right.", "all in."],
     "cta_work": "See projects",
@@ -38,7 +38,7 @@
   "about": {
     "section": "01 — About",
     "headline": "I turn complex ideas into products that actually ship.",
-    "p1": "Fullstack developer specialized in prompt engineering and automation. I use Claude as a permanent co-pilot — which lets me deliver in days what normally takes weeks.",
+    "p1": "Forward Deployed AI Engineer: I sit with teams, find where the work stalls and build the tool that unblocks it — AI agents, automations, apps. I use Claude as a permanent co-pilot, which lets me deliver in days what normally takes weeks.",
     "p2": "My playground: n8n workflows, Next.js apps, internal SaaS tools, and prompt systems that replace 10 emails with a single API call.",
     "cta": "Let's talk about your project",
     "stats": [

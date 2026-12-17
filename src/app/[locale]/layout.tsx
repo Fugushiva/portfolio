@@ -40,41 +40,36 @@ export async function generateMetadata({
 
   const isFr = locale === 'fr'
 
-  // Keyword sets tuned for European freelance market 2025.
-  // FR: focus on intent "développeur freelance", "prompt engineer freelance", "automatisation n8n"
-  // EN: focus on "freelance developer Europe", "AI developer", "n8n automation developer"
+  // Keyword sets for the Forward Deployed AI Engineer positioning (roadmap v2,
+  // D1/D2: a job in Brussels and freelance missions).
   const keywordsFr = [
-    'développeur freelance',
-    'développeur fullstack freelance',
-    'prompt engineer freelance',
+    'forward deployed AI engineer',
+    'AI engineer Bruxelles',
+    'développeur IA Bruxelles',
+    'agents IA en entreprise',
+    'intégration IA PME',
+    'Claude MCP',
     'automatisation n8n',
+    'RAG',
     'développeur Next.js',
-    'développeur React freelance',
-    'agent IA développement',
-    'développeur AI freelance France',
     'développeur TypeScript',
-    'automatisation workflow',
-    'LLM orchestration',
-    'développeur remote Europe',
-    'mission freelance développeur',
-    'SaaS développement freelance',
+    'freelance IA Belgique',
+    'consultant IA Bruxelles',
   ]
 
   const keywordsEn = [
-    'freelance developer Europe',
-    'freelance fullstack developer',
-    'prompt engineer freelance',
-    'n8n automation developer',
-    'Next.js developer for hire',
-    'AI developer freelance',
-    'React developer Europe',
-    'TypeScript developer remote',
-    'LLM orchestration developer',
-    'AI automation engineer',
-    'hire developer Europe',
-    'SaaS developer freelance',
-    'workflow automation specialist',
-    'remote developer France',
+    'forward deployed AI engineer',
+    'AI engineer Brussels',
+    'AI agents developer',
+    'Claude MCP developer',
+    'n8n automation engineer',
+    'RAG engineer',
+    'LLM application developer',
+    'Next.js developer',
+    'TypeScript developer',
+    'freelance AI engineer Belgium',
+    'AI consultant Brussels',
+    'GenAI adoption',
   ]
 
   const canonicalUrl = `${BASE_URL}/${locale}`
@@ -115,7 +110,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: 'Jerome Delodder — Freelance Fullstack Developer & Prompt Engineer',
+          alt: 'Jérôme Delodder — Forward Deployed AI Engineer',
           type: 'image/png',
         },
       ],
@@ -131,7 +126,7 @@ export async function generateMetadata({
       images: [
         {
           url: `${BASE_URL}/opengraph-image`,
-          alt: 'Jerome Delodder — Freelance Fullstack Developer & Prompt Engineer',
+          alt: 'Jérôme Delodder — Forward Deployed AI Engineer',
         },
       ],
     },
