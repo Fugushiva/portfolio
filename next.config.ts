@@ -29,21 +29,16 @@ const config: NextConfig = {
     imageSizes: [16, 32, 64, 96, 128, 256, 384],
     // Cache aggressively — images are content-hashed via path.
     minimumCacheTTL: 60 * 60 * 24 * 365,
+    // Next 16 only accepts the qualities listed here (default [75]).
+    // Keep every value used by <Image quality={…}> in the components.
+    qualities: [50, 68, 70, 75],
   },
 
   productionBrowserSourceMaps: false,
 
-  webpack(config, { nextRuntime }) {
-    // The Edge Runtime (middleware) forbids eval() — which webpack's default
-    // devtool `eval-source-map` uses for source maps in development.
-    // Switch to `cheap-module-source-map` for Edge chunks: same line-level
-    // accuracy, no eval(), middleware works in both dev and prod.
-    if (nextRuntime === 'edge') {
-      config.devtool = 'cheap-module-source-map'
-    }
-
-    return config
-  },
+  // Next 16: the old webpack() hook (edge devtool workaround for the
+  // middleware) is gone — the request proxy (src/proxy.ts) now runs on the
+  // Node.js runtime and builds use Turbopack.
 
   async headers() {
     return [

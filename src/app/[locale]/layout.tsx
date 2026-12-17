@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
-import { getMessages, getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import JsonLd from '@/components/JsonLd'
 import { Analytics } from '@vercel/analytics/next'
@@ -198,6 +198,10 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
+
+  // Static rendering: tell next-intl the locale instead of letting it read
+  // request headers (which would make every page dynamic under Next 16).
+  setRequestLocale(locale)
 
   const messages = await getMessages()
   const typedLocale = locale as 'fr' | 'en'
