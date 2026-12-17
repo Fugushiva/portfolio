@@ -76,3 +76,14 @@ describe('helpers', () => {
     expect(getProject('nope')).toBeUndefined()
   })
 })
+
+describe('About stats', () => {
+  it('only shows sourced figures, with the project count computed', async () => {
+    for (const locale of ['fr', 'en']) {
+      const messages = (await import(`../../../messages/${locale}.json`)).default
+      const values = messages.about.stats.map((s: { value: string }) => s.value)
+      expect(values, locale).toEqual(['2022', '{projects}', '7', '4'])
+    }
+    expect(PROJECTS.length).toBeGreaterThan(0)
+  })
+})

@@ -7,6 +7,7 @@ import { useGSAPReveal } from '@/hooks/useGSAPReveal'
 import { useTilt3D } from '@/hooks/useTilt3D'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useTranslations } from 'next-intl'
+import { PROJECTS } from '@/content/projects'
 
 // ─── Stat card with animated counter ─────────────────────────────────────────
 function StatCard({ value, label }: { value: string; label: string }) {
@@ -34,7 +35,11 @@ function StatCard({ value, label }: { value: string; label: string }) {
 
 export default function About() {
   const t = useTranslations('about')
-  const stats = t.raw('stats') as Array<{ value: string; label: string }>
+  // "{projects}" is replaced by the real number of projects in the content
+  // source, so this figure can never drift from what the site shows.
+  const stats = (t.raw('stats') as Array<{ value: string; label: string }>).map((s) =>
+    s.value === '{projects}' ? { ...s, value: String(PROJECTS.length) } : s,
+  )
 
   const containerRef = useRef<HTMLElement>(null)
   const portraitRef = useRef<HTMLDivElement>(null)

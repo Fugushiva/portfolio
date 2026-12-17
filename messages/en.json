@@ -42,10 +42,10 @@
     "p2": "My playground: n8n workflows, Next.js apps, internal SaaS tools, and prompt systems that replace 10 emails with a single API call.",
     "cta": "Let's talk about your project",
     "stats": [
-      { "value": "3+", "label": "years of experience" },
-      { "value": "40+", "label": "projects shipped" },
-      { "value": "10×", "label": "faster with AI" },
-      { "value": "100%", "label": "remote ready" }
+      { "value": "2022", "label": "coding since" },
+      { "value": "{projects}", "label": "projects on this site" },
+      { "value": "7", "label": "Claude agents in daily use by a sales team" },
+      { "value": "4", "label": "languages: FR, EN, NL, TH" }
     ]
   },
   "stack": {

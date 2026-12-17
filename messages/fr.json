@@ -42,10 +42,10 @@
     "p2": "Mon terrain de jeu : workflows n8n, apps Next.js, outils SaaS internes, et systèmes de prompts qui remplacent 10 emails par un seul appel API.",
     "cta": "Discutons de votre projet",
     "stats": [
-      { "value": "3+", "label": "ans d'expérience" },
-      { "value": "10+", "label": "projets livrés" },
-      { "value": "10×", "label": "plus vite avec AI" },
-      { "value": "100%", "label": "remote ready" }
+      { "value": "2022", "label": "je code depuis" },
+      { "value": "{projects}", "label": "projets sur ce site" },
+      { "value": "7", "label": "agents Claude utilisés au quotidien par une équipe de vente" },
+      { "value": "4", "label": "langues : FR, EN, NL, TH" }
     ]
   },
   "stack": {
