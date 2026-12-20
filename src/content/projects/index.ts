@@ -6,6 +6,7 @@ import type { Locale, Project, ProjectCopy } from './types'
 import { hexToRgb } from './types'
 
 import visaCrm from './visa-crm'
+import brainAi from './brain-ai'
 import brainOffice3d from './brain-office-3d'
 import hermes from './hermes'
 import veilleSpotify from './veille-spotify'
@@ -26,6 +27,7 @@ import pegasus from './pegasus'
 
 export const PROJECTS: Project[] = [
   visaCrm,
+  brainAi,
   brainOffice3d,
   hermes,
   claudeTooling,
