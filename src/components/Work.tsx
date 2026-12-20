@@ -83,10 +83,10 @@ function MetricCard({
 }
 
 // ─── Client text with optional clickable URL ──────────────────────────────────
-// Splits on domain-like tokens (e.g. "jobnomad.app") and makes them links.
+// Splits on domain-like tokens, subdomains included (e.g. "jobnomad.app", "office.jeromedelodder.com") and makes them links.
 function ClientText({ client, accent }: { client: string; accent: string }) {
   // Capture groups in split() keep the delimiters in the resulting array
-  const parts = client.split(/([a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?)/i)
+  const parts = client.split(/((?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?)/i)
   return (
     <>
       {parts.map((part, i) => {
