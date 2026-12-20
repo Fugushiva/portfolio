@@ -26,8 +26,12 @@ import linkedinAutoPoster from './linkedin-auto-poster'
 import pegasus from './pegasus'
 
 export const PROJECTS: Project[] = [
-  visaCrm,
+  // First: projects a visitor can open or look at (live link or screenshots).
+  // Visa CRM has neither yet (no fictional demo data): it climbs back once it has screenshots.
   brainAi,
+  salesmindOutreach,
+  instagramCommentToDm,
+  visaCrm,
   brainOffice3d,
   hermes,
   claudeTooling,
@@ -36,8 +40,6 @@ export const PROJECTS: Project[] = [
   financePerso,
   veilleSpotify,
   jobnomad,
-  instagramCommentToDm,
-  salesmindOutreach,
   brandIdentityOpal,
   salesmindContentEngine,
   veilleHuggingface,
