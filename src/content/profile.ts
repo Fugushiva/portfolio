@@ -1,7 +1,8 @@
 // Profile (CV) — single source for the /cv terminal, and later the PDF CV
 // and the portfolio agent. Canonical text lives in the vault (moi/cv.md and
 // moi/experiences/*.md); numbers follow the corrections of 2026-12-17
-// (roadmap v2, D5): 44 MCP tools measured in code, ~70 DTV / ~€95k, CRM in use
+// (roadmap v2, D5): 44 MCP tools measured in code, 73 DTV / ~€98k from
+// Oct 1 to Dec 9 (recounted in the CRM on 2026-12-22), CRM in use
 // since Oct 2026, human approval applies to AI-proposed fields (other writes
 // are logged). Dates that the vault does not document are never invented:
 // those entries use a free `period` label instead.
@@ -100,7 +101,7 @@ export const PROFILE: Profile = {
       },
       highlights: {
         fr: [
-          'Environ 70 visas DTV vendus, pour environ 95 000 € de ventes (juin–décembre 2026), environ 40 contacts clients par jour.',
+          '73 visas DTV vendus en 10 semaines, pour environ 98 000 € de ventes (octobre à début décembre 2026), soit environ 32 par mois ; environ 40 contacts clients par jour.',
           "CRM de vente construit seul en 10 semaines (Next.js, TypeScript, SQLite ; 251 commits), utilisé chaque jour depuis octobre 2026 : qualification instantanée du bon visa, comparateur de coût sur 5 ans face au DTV, script d'appel, recherche d'objections, environ 40 modèles de messages FR/EN, suivi des ventes face à l'objectif.",
           "7 agents Claude branchés par un serveur MCP (44 outils mesurés dans le code) : suivi, rédaction, brief avant appel, secrétaire, tri Gmail, synchro Google Sheets avec l'équipe de traitement, bibliothécaire de la base de connaissances.",
           "Garde-fous : chaque champ proposé par l'IA cite mot pour mot les paroles du client et attend une validation humaine ; les autres écritures sont journalisées ; aucune donnée client dans le code ni dans la base de connaissances.",
@@ -109,7 +110,7 @@ export const PROFILE: Profile = {
           "Version d'équipe en ligne (Postgres / Supabase sur Vercel) construite, pas encore déployée.",
         ],
         en: [
-          '~70 DTV visas sold, ~€95k in sales (Jun–Dec 2026), ~40 client contacts a day.',
+          '73 DTV visas sold in 10 weeks, ~€98k in sales (Oct to early Dec 2026), about 32 a month; ~40 client contacts a day.',
           'Sales CRM built solo in 10 weeks (Next.js, TypeScript, SQLite; 251 commits), in daily use since Oct 2026: instant visa qualification, 5-year cost comparison against the DTV, call script, objection finder, ~40 FR/EN message templates, sales tracking against target.',
           '7 Claude agents wired in through an MCP server (44 tools, counted in the code): follow-up, drafting, pre-call brief, secretary, Gmail triage, Google Sheets sync with the processing team, knowledge-base librarian.',
           "Guardrails: every AI-proposed field quotes the client's exact words and waits for human approval; other writes are logged; no client data in the code or the knowledge base.",
@@ -339,7 +340,7 @@ export const PROFILE: Profile = {
     { name: { fr: 'Thaï', en: 'Thai' }, level: { fr: 'A2', en: 'A2' } },
   ],
   keyNumbers: [
-    { value: '~70', label: { fr: 'visas DTV vendus en 6 mois (~95 000 €)', en: 'DTV visas sold in 6 months (~€95k)' }, command: 'experience visa-center' },
+    { value: '73', label: { fr: 'visas DTV vendus en 10 semaines (~98 000 €)', en: 'DTV visas sold in 10 weeks (~€98k)' }, command: 'experience visa-center' },
     { value: '1 % → 7 %', label: { fr: 'conversion en leads qualifiés (SalesMind)', en: 'qualified-lead conversion (SalesMind)' }, command: 'experience salesmind' },
     { value: '×2,4', label: { fr: 'taux de réponse grâce au RAG (SalesMind)', en: 'reply rate with RAG (SalesMind)' }, command: 'project salesmind-outreach' },
     { value: '44', label: { fr: 'outils MCP dans mon CRM de vente', en: 'MCP tools in my sales CRM' }, command: 'project visa-crm' },

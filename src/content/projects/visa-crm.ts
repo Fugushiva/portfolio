@@ -1,7 +1,8 @@
 import { defineProject } from './types'
 
 // Numbers checked 2026-12-17: 44 registerTool calls in src/mcp/serveur.ts,
-// 251 commits (2026-10-01 → 2026-12-06); ~70 DTV / ~€95k given by Jérôme and
+// 251 commits (2026-10-01 → 2026-12-06); 73 DTV / ~€98k from 2026-10-01 to 2026-12-09,
+// recounted in the CRM on 2026-12-22,
 // cleared for publication (roadmap v2, D4). No client data, no screenshots yet
 // (they need a fictional demo database first).
 export default defineProject({
@@ -25,8 +26,8 @@ export default defineProject({
       architecture:
         'Next.js local · SQLite FTS5 · Serveur MCP (44 outils) · 7 agents Claude · Validation humaine des champs IA · Journal des écritures · Transcription locale',
       metrics: [
-        { value: '~70', label: 'visas DTV vendus en 6 mois' },
-        { value: '~95 k€', label: 'de ventes' },
+        { value: '73', label: 'visas DTV vendus en 10 semaines' },
+        { value: '~98 k€', label: 'de ventes' },
         { value: '44', label: 'outils MCP (comptés dans le code)' },
         { value: '251', label: 'commits en 10 semaines' },
       ],
@@ -42,8 +43,8 @@ export default defineProject({
       architecture:
         'Local Next.js · SQLite FTS5 · MCP server (44 tools) · 7 Claude agents · Human approval of AI fields · Write log · Local transcription',
       metrics: [
-        { value: '~70', label: 'DTV visas sold in 6 months' },
-        { value: '~€95k', label: 'in sales' },
+        { value: '73', label: 'DTV visas sold in 10 weeks' },
+        { value: '~€98k', label: 'in sales' },
         { value: '44', label: 'MCP tools (counted in code)' },
         { value: '251', label: 'commits in 10 weeks' },
       ],
